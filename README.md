@@ -6,14 +6,14 @@ The loot data comes from the [ARC Raiders Wiki loot table](https://arcraiders.wi
 
 ## Features
 
-- **Loot table** of every item (545), with thumbnail, rarity, category, sell price, stack size and a link to the item's wiki page.
+- **Loot table** of every item (545), with thumbnail, rarity, category, sell price, stack size, weight and a link to the item's wiki page. Coin amounts and weights show the wiki's coin and weight icons.
 - **Crafted from**: each craftable item's ingredients, from the "Required Materials to Craft" section of its wiki page. Items that make several per craft show it (e.g. Light Ammo: 3 Metal Parts + 2 Chemicals makes 25), and alternative recipes are listed with "or" between them.
 - **Recycling outputs** for each recyclable item, e.g. `4× Metal Parts, 6× Wires`.
 - **Recycle value**: what the recycled materials would sell for.
-- **Recycle %**: the recycle value as a share of the item's own sell price. For example, the Acoustic Guitar sells for 7,000, but its materials sell for 1,500, so its recycle % is 21%. Values above 100% (recycling earns more than selling) are shown in green.
+- **Stack size and weight**: how many fit in one inventory slot, and what one item weighs, as listed on its wiki page (e.g. Adrenaline Shot: stack size 5, weight 0.2).
 - **Needed for**: badges for items used in the Workshop, Quests or Projects, so you know what to keep. Hover a badge to see what exactly needs the item, and how many.
 - **"Recycles into" search**: type any part of a material's name (e.g. "seeds" finds Assorted Seeds) to list every item that recycles into it. Clicking a material in the table does the same.
-- **Filters and sorting**: search by item name, filter by category, rarity and recyclable-only, and sort by any column.
+- **Filters and sorting**: search by item name (type to filter the table by any part of a name, or pick one item from the list, which only offers items matching the other filters), filter by category, rarity and recyclable-only, and sort by any column. Your filters and sort order are saved in your browser, so they're still there after a reload or when you come back.
 - **Data source and freshness**: the page links to the wiki's loot table and shows the date the data was last pulled from it, with a link to the exact wiki revision.
 - **Display settings**: Small or Large text (Large scales the whole layout up by 25%) and a Dark or Light theme. Both are saved in your browser.
 
@@ -62,7 +62,7 @@ npm run check:data        # make sure nothing is missing or broken
 npm run build
 ```
 
-- `extract:loot` reads the loot table from the wiki's Loot page, then each item's recipe from the `{{Crafting}}` templates in the "Required Materials to Craft" section of its page. It gets the pages' source through the MediaWiki API, 50 pages per request, so all 545 items take 11 requests instead of 545 page downloads.
+- `extract:loot` reads the loot table from the wiki's Loot page, then each item's recipe from the `{{Crafting}}` templates in the "Required Materials to Craft" section of its page, and its weight from the infobox at the top of the page. It gets the pages' source through the MediaWiki API, 50 pages per request, so all 545 items take 11 requests instead of 545 page downloads.
 - `extract:loot` stops with an error if the wiki's table layout changes (different columns, unreadable quantities), so a layout change never produces a silently wrong CSV. To parse a saved copy of the Loot page instead, use `npm run extract:loot -- --html page.html`; recipes still come from the live wiki.
 - `download:thumbs` only fetches thumbnails that aren't saved yet. Use `-- --force` to re-download all of them, or `-- --prune` to delete ones no item uses any more. It downloads one image at a time, because the wiki rate-limits bursts of requests.
 
@@ -89,15 +89,17 @@ BASE_PATH=/arc-loot-helper/ npm run preview   # http://localhost:4173/arc-loot-h
 | `data/loot.csv` | The loot data, generated from the wiki. The app imports it at build time. |
 | `data/loot.meta.json` | When the data was pulled and from which wiki page revision. The app shows this as its "last updated" date. |
 | `public/thumbs/` | Item thumbnails, generated from the wiki. |
-| `scripts/` | The data extraction (`extract-loot.ts`, with recipe parsing in `crafting.ts`), thumbnail download and data check (`check-data.ts`) scripts. |
+| `public/favicon.ico`, `public/apple-touch-icon.png` | The site icon: the ARC Alloy image from the wiki (`ARC_Alloy.png`), cropped square. |
+| `public/icons/` | The wiki's coin and weight icons (`Icon_Coins.png`, `Icon_Weight.png`, 44px), shown next to coin values and weights. |
+| `scripts/` | The data extraction (`extract-loot.ts`; item pages are read by `wikitext.ts`, with recipes parsed in `crafting.ts` and weights in `infobox.ts`), thumbnail download and data check (`check-data.ts`) scripts. |
 | `.github/workflows/` | The GitHub Pages deploy and daily data update workflows. |
-| `src/data/loot.ts` | Loads the CSV and calculates recycle value and recycle %. |
+| `src/data/loot.ts` | Loads the CSV and calculates recycle value. |
 | `src/components/` | The loot table, the typeable material search, filter fields and display settings. |
-| `src/lib/` | CSV parser, thumbnail file naming and display settings storage. |
+| `src/lib/` | CSV parser, thumbnail file naming, and saving display settings and filters in the browser. |
 
 #### `data/loot.csv` columns
 
-`name`, `wiki_url`, `image_url`, `rarity`, `rarity_rank` (1 = Common to 5 = Legendary), `category`, `sell_price`, `stack_size`, `recyclable`, `recycles_to`, `crafted_from`, `crafted_qty`, `uses_workshop`, `uses_quests`, `uses_projects`.
+`name`, `wiki_url`, `image_url`, `rarity`, `rarity_rank` (1 = Common to 5 = Legendary), `category`, `sell_price`, `stack_size`, `weight` (as the wiki writes it, e.g. `0.2`), `recyclable`, `recycles_to`, `crafted_from`, `crafted_qty`, `uses_workshop`, `uses_quests`, `uses_projects`.
 
 List columns hold `N× Name` entries separated by `; `, e.g. `4× Metal Parts; 6× Wires`. Empty cells mean the wiki gives no value.
 

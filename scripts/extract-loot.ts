@@ -1,11 +1,12 @@
 /**
  * Extracts the loot table from the ARC Raiders wiki into a CSV file, adding
- * each item's crafting recipe from its own wiki page (see crafting.ts).
+ * each item's crafting recipe (crafting.ts) and weight (infobox.ts) from its
+ * own wiki page.
  *
  * Usage:
  *   npm run extract:loot                      # fetch the live wiki page
  *   npm run extract:loot -- --html page.html  # parse a saved copy of the Loot page
- *                                             # (recipes still come from the live wiki)
+ *                                             # (item pages still come from the live wiki)
  *   npm run extract:loot -- --out other.csv   # write somewhere else
  *
  * Also writes data/loot.meta.json, which records when and from which wiki
@@ -22,7 +23,9 @@ import { parseArgs } from 'node:util'
 import * as cheerio from 'cheerio'
 import type { Cheerio } from 'cheerio'
 import type { AnyNode } from 'domhandler'
-import { fetchWikitext, parseRecipes, type Entry, type Recipe } from './crafting.ts'
+import { parseRecipes, type Entry, type Recipe } from './crafting.ts'
+import { parseInfobox } from './infobox.ts'
+import { fetchWikitext } from './wikitext.ts'
 
 const WIKI_ORIGIN = 'https://arcraiders.wiki'
 const PAGE_URL = `${WIKI_ORIGIN}/wiki/Loot`
@@ -51,6 +54,8 @@ interface LootItem {
   category: string
   sellPrice: number | null
   stackSize: number | null
+  /** As the wiki states it, e.g. "0.2". */
+  weight: string | null
   recyclable: boolean
   recyclesTo: Entry[]
   uses: Record<UseGroup, Entry[]>
@@ -66,6 +71,7 @@ const CSV_COLUMNS = [
   'category',
   'sell_price',
   'stack_size',
+  'weight',
   'recyclable',
   'recycles_to',
   'crafted_from',
@@ -181,6 +187,7 @@ function parseLootTable(html: string): LootItem[] {
       category: clean(cell(6).text()),
       sellPrice: parseIntOrNull(priceText),
       stackSize: parseIntOrNull(clean(cell(5).text())),
+      weight: null, // filled in from the item's own page
       recyclable,
       recyclesTo: recyclable ? parseRecycles($, cell(3)) : [],
       uses: parseUses($, cell(7)),
@@ -208,6 +215,7 @@ function toCsv(items: LootItem[]): string {
     item.category,
     item.sellPrice,
     item.stackSize,
+    item.weight,
     item.recyclable,
     formatEntries(item.recyclesTo),
     item.craftedFrom.map((r) => formatEntries(r.ingredients)).join(' | '),
@@ -252,12 +260,21 @@ async function main() {
   // Page title from the item's link, e.g. /wiki/Adrenaline_Shot -> "Adrenaline Shot".
   const title = (item: LootItem) =>
     decodeURIComponent(new URL(item.wikiUrl).pathname.replace(/^\/wiki\//, '')).replace(/_/g, ' ')
-  console.log(`Reading crafting recipes from ${items.length} item pages…`)
+  console.log(`Reading recipes and weights from ${items.length} item pages…`)
   const pages = await fetchWikitext(items.map(title))
   for (const item of items) {
-    item.craftedFrom = parseRecipes(pages.get(title(item))!, (warning) =>
-      console.warn(`  ${item.name}: ${warning}`),
-    )
+    const page = pages.get(title(item))!
+    const warn = (warning: string) => console.warn(`  ${item.name}: ${warning}`)
+    try {
+      item.craftedFrom = parseRecipes(page, warn)
+      const info = parseInfobox(page)
+      item.weight = info.weight
+      if (info.stackSize != null && item.stackSize != null && info.stackSize !== item.stackSize) {
+        warn(`stack size is ${item.stackSize} in the loot table but ${info.stackSize} on its page`)
+      }
+    } catch (err) {
+      throw new Error(`${item.name}: ${err instanceof Error ? err.message : err}`)
+    }
   }
 
   await mkdir(dirname(out), { recursive: true })

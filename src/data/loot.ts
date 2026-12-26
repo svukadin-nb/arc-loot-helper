@@ -25,12 +25,14 @@ export interface LootItem {
   category: string
   sellPrice: number | null
   stackSize: number | null
+  /** Weight as a number, for sorting; null if the wiki gives none. */
+  weight: number | null
+  /** Weight as the wiki writes it, e.g. "0.2" or "1.0". */
+  weightText: string
   recyclable: boolean
   recyclesTo: Entry[]
   /** Sum of each recycling output's quantity × its sell price. */
   recycleValue: number | null
-  /** recycleValue / sellPrice, e.g. 0.4 = recycling yields 40% of the sell price. */
-  recycleRatio: number | null
   /** Crafting recipes; more than one when the wiki lists alternatives. Empty if not craftable. */
   craftedFrom: Recipe[]
   usesWorkshop: Entry[]
@@ -97,10 +99,11 @@ function load(): LootItem[] {
       category: r.category,
       sellPrice,
       stackSize: intOrNull(r.stack_size),
+      weight: r.weight === '' ? null : Number(r.weight),
+      weightText: r.weight,
       recyclable: r.recyclable === 'true',
       recyclesTo,
       recycleValue,
-      recycleRatio: recycleValue != null && sellPrice ? recycleValue / sellPrice : null,
       craftedFrom: parseRecipes(r.crafted_from, r.crafted_qty),
       usesWorkshop: parseEntries(r.uses_workshop),
       usesQuests: parseEntries(r.uses_quests),

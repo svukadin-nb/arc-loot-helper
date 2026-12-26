@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { lootItems, lootMeta, thumbForName, type LootItem } from './data/loot.ts'
 import { LootTable, type Sort, type SortKey } from './components/LootTable.tsx'
 import { SettingsBar } from './components/SettingsBar.tsx'
-import { Field, FieldSelect } from './components/Field.tsx'
+import { FieldSelect } from './components/Field.tsx'
 import { Combobox } from './components/Combobox.tsx'
+import { DEFAULT_FILTERS, loadFilters, saveFilters } from './lib/savedFilters.ts'
 import { BookOpen, Gem, Hammer, Recycle, RotateCcw, Search, Shapes } from 'lucide-react'
 import './App.css'
 
@@ -37,7 +38,8 @@ const DEFAULT_DIR: Record<SortKey, Sort['dir']> = {
   category: 'asc',
   sellPrice: 'desc',
   recycleValue: 'desc',
-  recycleRatio: 'desc',
+  stackSize: 'desc',
+  weight: 'desc',
 }
 
 function sortValue(item: LootItem, key: SortKey): string | number | null {
@@ -52,8 +54,10 @@ function sortValue(item: LootItem, key: SortKey): string | number | null {
       return item.sellPrice
     case 'recycleValue':
       return item.recycleValue
-    case 'recycleRatio':
-      return item.recycleRatio
+    case 'stackSize':
+      return item.stackSize
+    case 'weight':
+      return item.weight
   }
 }
 
@@ -73,20 +77,39 @@ function compare(a: LootItem, b: LootItem, sort: Sort): number {
   return directed || a.name.localeCompare(b.name)
 }
 
-function App() {
-  const [search, setSearch] = useState('')
-  const [category, setCategory] = useState('')
-  const [rarity, setRarity] = useState('')
-  const [material, setMaterial] = useState('')
-  const [ingredient, setIngredient] = useState('')
-  const [recyclableOnly, setRecyclableOnly] = useState(true)
-  const [sort, setSort] = useState<Sort>({ key: 'name', dir: 'asc' })
+/** Filters and sort order saved on an earlier visit, checked against the current data. */
+function loadSaved() {
+  const saved = loadFilters({
+    itemNames: lootItems.map((i) => i.name),
+    categories: CATEGORIES,
+    rarities: RARITIES,
+    materials: MATERIALS,
+    ingredients: INGREDIENTS,
+    sortKeys: Object.keys(DEFAULT_DIR),
+  })
+  return { ...saved, sort: saved.sort as Sort } // the key was checked against the sort keys
+}
 
-  const items = useMemo(() => {
-    const query = search.trim().toLowerCase()
-    return lootItems
-      .filter((item) => {
-        if (query && !item.name.toLowerCase().includes(query)) return false
+function App() {
+  const [saved] = useState(loadSaved)
+  const [search, setSearch] = useState(saved.search)
+  // true when an item was picked from the list: show exactly that item, not every name containing it.
+  const [searchExact, setSearchExact] = useState(saved.searchExact)
+  const [category, setCategory] = useState(saved.category)
+  const [rarity, setRarity] = useState(saved.rarity)
+  const [material, setMaterial] = useState(saved.material)
+  const [ingredient, setIngredient] = useState(saved.ingredient)
+  const [recyclableOnly, setRecyclableOnly] = useState(saved.recyclableOnly)
+  const [sort, setSort] = useState<Sort>(saved.sort)
+
+  useEffect(() => {
+    saveFilters({ search, searchExact, category, rarity, material, ingredient, recyclableOnly, sort })
+  }, [search, searchExact, category, rarity, material, ingredient, recyclableOnly, sort])
+
+  // Items passing every filter except the search; the search list offers these.
+  const filtered = useMemo(
+    () =>
+      lootItems.filter((item) => {
         if (category && item.category !== category) return false
         if (rarity && item.rarity !== rarity) return false
         if (material && !item.recyclesTo.some((e) => e.name === material)) return false
@@ -98,9 +121,26 @@ function App() {
         }
         if (recyclableOnly && !item.recyclable) return false
         return true
+      }),
+    [category, rarity, material, ingredient, recyclableOnly],
+  )
+
+  const searchOptions = useMemo(() => filtered.map((i) => i.name).sort(), [filtered])
+
+  const items = useMemo(() => {
+    const query = search.trim().toLowerCase()
+    return filtered
+      .filter((item) => {
+        if (!query) return true
+        return searchExact ? item.name === search : item.name.toLowerCase().includes(query)
       })
       .sort((a, b) => compare(a, b, sort))
-  }, [search, category, rarity, material, ingredient, recyclableOnly, sort])
+  }, [filtered, search, searchExact, sort])
+
+  const handleSearch = (value: string, picked: boolean) => {
+    setSearch(value)
+    setSearchExact(picked)
+  }
 
   const handleSort = (key: SortKey) =>
     setSort((prev) =>
@@ -118,12 +158,13 @@ function App() {
     search || category || rarity || material || ingredient || !recyclableOnly
 
   const resetFilters = () => {
-    setSearch('')
-    setCategory('')
-    setRarity('')
-    setMaterial('')
-    setIngredient('')
-    setRecyclableOnly(true)
+    setSearch(DEFAULT_FILTERS.search)
+    setSearchExact(DEFAULT_FILTERS.searchExact)
+    setCategory(DEFAULT_FILTERS.category)
+    setRarity(DEFAULT_FILTERS.rarity)
+    setMaterial(DEFAULT_FILTERS.material)
+    setIngredient(DEFAULT_FILTERS.ingredient)
+    setRecyclableOnly(DEFAULT_FILTERS.recyclableOnly)
   }
 
   return (
@@ -159,14 +200,17 @@ function App() {
       </p>
 
       <section className="filters" aria-label="Filters">
-        <Field label="Search" icon={Search} grow>
-          <input
-            type="search"
-            placeholder="Item name…"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </Field>
+        <Combobox
+          label="Search"
+          icon={Search}
+          value={search}
+          onChange={handleSearch}
+          placeholder="Item name…"
+          options={searchOptions}
+          optionImage={thumbForName}
+          freeText
+          grow
+        />
         <Combobox
           label="Recycles into"
           icon={Recycle}

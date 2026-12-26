@@ -30,6 +30,7 @@ const COLUMNS = [
   'category',
   'sell_price',
   'stack_size',
+  'weight',
   'recyclable',
   'recycles_to',
   'crafted_from',
@@ -48,6 +49,8 @@ const entryName = (entry: string) => entry.slice(entry.indexOf('× ') + 2)
 function counts(rows: Row[]) {
   return {
     items: rows.length,
+    // Data from before weights were pulled has no weight column: counts as 0.
+    withWeight: rows.filter((r) => (r.weight ?? '') !== '').length,
     recyclable: rows.filter((r) => r.recyclable === 'true').length,
     // Data from before recipes were pulled has no crafted_from column: counts as 0.
     craftable: rows.filter((r) => (r.crafted_from ?? '') !== '').length,
@@ -84,7 +87,7 @@ async function main() {
     }
     comparison =
       ` (before: ${before.items} items, ${before.recyclable} recyclable, ` +
-      `${before.craftable} craftable)`
+      `${before.craftable} craftable, ${before.withWeight} with weight)`
   }
 
   for (const r of rows) {
@@ -95,6 +98,7 @@ async function main() {
     else if (!existsSync(join('public', THUMB_DIR, thumbFileName(r.image_url)))) {
       problem(at('thumbnail missing (run npm run download:thumbs)'))
     }
+    if (r.weight !== '' && !/^\d+(\.\d+)?$/.test(r.weight)) problem(at(`bad weight "${r.weight}"`))
     if (r.recyclable !== 'true' && r.recyclable !== 'false') problem(at('bad recyclable'))
     if (r.recyclable === 'true' && !r.recycles_to) problem(at('recyclable but no outputs'))
 
@@ -116,7 +120,8 @@ async function main() {
   }
 
   console.log(
-    `${now.items} items, ${now.recyclable} recyclable, ${now.craftable} craftable${comparison}; ` +
+    `${now.items} items, ${now.recyclable} recyclable, ${now.craftable} craftable, ` +
+      `${now.withWeight} with weight${comparison}; ` +
       `pulled ${meta.pulledAt} from wiki revision ${meta.revisionId ?? 'unknown'}`,
   )
   if (problems.length > 0) {

@@ -6,11 +6,19 @@ interface Props {
   label: string
   icon: LucideIcon
   value: string
-  onChange: (value: string) => void
+  /** picked: true when the value was chosen from the list, false when typed or cleared. */
+  onChange: (value: string, picked: boolean) => void
   placeholder: string
   options: string[]
   /** Optional thumbnail URL for each option, shown beside it in the list. */
   optionImage?: (option: string) => string | undefined
+  /**
+   * Free text: typed text is the value as you type (e.g. a search), and the
+   * list offers options to pick. Otherwise the value must be one of the
+   * options, and typed text only filters the list.
+   */
+  freeText?: boolean
+  grow?: boolean
 }
 
 /** Splits text around the first case-insensitive match of query, to highlight it. */
@@ -39,6 +47,8 @@ export function Combobox({
   placeholder,
   options,
   optionImage,
+  freeText = false,
+  grow,
 }: Props) {
   const id = useId()
   const listId = `${id}-list`
@@ -50,7 +60,7 @@ export function Combobox({
   const [query, setQuery] = useState<string | null>(null)
   const [active, setActive] = useState(-1)
 
-  const text = query ?? value
+  const text = freeText ? value : (query ?? value)
   const matches = query
     ? options.filter((o) => o.toLowerCase().includes(query.trim().toLowerCase()))
     : options
@@ -62,7 +72,13 @@ export function Combobox({
 
   const openList = () => {
     setOpen(true)
-    setActive(Math.max(0, matches.indexOf(value)))
+    if (freeText) {
+      // Reopening with typed (not picked) text: show what matches it, nothing highlighted.
+      if (value && !options.includes(value)) setQuery(value)
+      setActive(options.indexOf(value))
+    } else {
+      setActive(Math.max(0, matches.indexOf(value)))
+    }
   }
 
   const close = () => {
@@ -72,18 +88,21 @@ export function Combobox({
   }
 
   const select = (option: string) => {
-    onChange(option)
+    onChange(option, true)
     close()
   }
 
-  /** Leaving the field: keep an exact match or an emptied field, else restore the value. */
+  /**
+   * Leaving the field. Free text: the typed text is already the value. Otherwise
+   * keep an exact match or an emptied field, else restore the value.
+   */
   const commit = () => {
-    if (query !== null) {
+    if (!freeText && query !== null) {
       const typed = query.trim().toLowerCase()
-      if (typed === '') onChange('')
+      if (typed === '') onChange('', false)
       else {
         const exact = options.find((o) => o.toLowerCase() === typed)
-        if (exact) onChange(exact)
+        if (exact) onChange(exact, true)
       }
     }
     close()
@@ -116,7 +135,7 @@ export function Combobox({
   }
 
   return (
-    <Field label={label} icon={icon} inputId={`${id}-input`}>
+    <Field label={label} icon={icon} inputId={`${id}-input`} grow={grow}>
       <input
         ref={inputRef}
         id={`${id}-input`}
@@ -134,7 +153,13 @@ export function Combobox({
         onChange={(e) => {
           setQuery(e.target.value)
           setOpen(true)
-          setActive(e.target.value.trim() ? 0 : -1)
+          if (freeText) {
+            onChange(e.target.value, false)
+            // Nothing highlighted, so Enter keeps the typed text instead of picking an option.
+            setActive(-1)
+          } else {
+            setActive(e.target.value.trim() ? 0 : -1)
+          }
         }}
         onFocus={(e) => e.target.select()}
         onClick={(e) => {
@@ -154,7 +179,7 @@ export function Combobox({
           // Keep focus in the input so blur doesn't commit typed text first.
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => {
-            onChange('')
+            onChange('', false)
             close()
             inputRef.current?.focus()
           }}

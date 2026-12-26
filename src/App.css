@@ -7,7 +7,6 @@
   --text: #e6e8ec;
   --muted: #8d94a1;
   --accent: #f2b13c;
-  --good: #5fd08a;
 
   --common: #b4b9c2;
   --uncommon: #5fd08a;
@@ -37,7 +36,6 @@
   --text: #1b1e23;
   --muted: #5b6270;
   --accent: #a8650a;
-  --good: #16803f;
 
   --common: #5b6270;
   --uncommon: #16803f;
@@ -425,7 +423,7 @@ select {
 
 .loot-table th,
 .loot-table td {
-  padding: 0.5333rem 0.8rem;
+  padding: 0.5333rem 0.6667rem;
   text-align: left;
   vertical-align: middle;
   border-bottom: 1px solid var(--border);
@@ -449,10 +447,14 @@ select {
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  white-space: nowrap;
+  vertical-align: bottom;
+  white-space: normal; /* also overrides .num on the number columns' headers */
 }
 
+/* Two-word headers ("Recycle value") may wrap, so headers don't make narrow
+   number columns wider than their contents. */
 .loot-table th button {
+  text-align: left;
   padding: 0;
   background: none;
   border: none;
@@ -475,6 +477,8 @@ select {
 }
 
 .sort-icon {
+  align-self: flex-end;
+  margin-bottom: 0.1rem;
   width: 0.9rem;
   height: 0.9rem;
   flex: none;
@@ -493,6 +497,38 @@ select {
   text-align: right !important;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+/* The wiki's icon before a value (coins, weight). Each value has a minimum
+   width so the icons line up down a right-aligned column. */
+.icon-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.icon-value img {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+}
+
+/* The icons are drawn in white for the game's dark UI: make them dark on light backgrounds. */
+:root[data-theme='light'] .icon-value img {
+  filter: brightness(0);
+  opacity: 0.75;
+}
+
+.icon-value-text {
+  text-align: right;
+}
+
+.icon-value-coins .icon-value-text {
+  min-width: 6ch; /* "10,000" */
+}
+
+.icon-value-weight .icon-value-text {
+  min-width: 5ch; /* "0.017" */
 }
 
 .muted {
@@ -556,7 +592,7 @@ select {
   grid-template-columns: auto auto 1fr;
   column-gap: 0.4rem;
   align-items: center;
-  min-width: 10.5rem;
+  min-width: 9rem;
 }
 
 .outputs li + li {
@@ -613,11 +649,6 @@ select {
   font-size: 0.8rem;
   color: var(--muted);
   white-space: nowrap;
-}
-
-.ratio.good {
-  color: var(--good);
-  font-weight: 600;
 }
 
 .needs {

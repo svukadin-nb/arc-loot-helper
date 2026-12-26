@@ -7,7 +7,8 @@ export type SortKey =
   | 'category'
   | 'sellPrice'
   | 'recycleValue'
-  | 'recycleRatio'
+  | 'stackSize'
+  | 'weight'
 
 export interface Sort {
   key: SortKey
@@ -38,16 +39,29 @@ const COLUMNS: Column[] = [
     numeric: true,
     title: 'Sum of the recycling outputs’ sell prices',
   },
-  {
-    key: 'recycleRatio',
-    label: 'Recycle %',
-    numeric: true,
-    title: 'Recycle value as a share of the item’s own sell price',
-  },
+  { key: 'stackSize', label: 'Stack size', numeric: true },
+  { key: 'weight', label: 'Weight', numeric: true, title: 'Weight of one item, from its wiki page' },
   { key: null, label: 'Needed for' },
 ]
 
-const coins = (n: number | null) => (n == null ? '–' : n.toLocaleString('en-US'))
+/** The wiki's icons for coin amounts and weights, in public/icons/. */
+const ICONS = {
+  coins: `${import.meta.env.BASE_URL}icons/coins.webp`,
+  weight: `${import.meta.env.BASE_URL}icons/weight.webp`,
+}
+
+/** A value with the wiki's icon before it (as on the wiki), or a dash when unknown. */
+function IconValue({ icon, text }: { icon: keyof typeof ICONS; text: string | null }) {
+  if (!text) return <>–</>
+  return (
+    <span className={`icon-value icon-value-${icon}`}>
+      <img src={ICONS[icon]} alt="" width={16} height={16} />
+      <span className="icon-value-text">{text}</span>
+    </span>
+  )
+}
+
+const coins = (value: number | null) => (value == null ? null : value.toLocaleString('en-US'))
 
 const listTitle = (entries: Entry[]) =>
   entries.map((e) => `${e.name} (${e.quantity}×)`).join('\n')
@@ -167,7 +181,9 @@ export function LootTable({
                 )}
               </td>
               <td className="muted">{item.category}</td>
-              <td className="num">{coins(item.sellPrice)}</td>
+              <td className="num">
+                <IconValue icon="coins" text={coins(item.sellPrice)} />
+              </td>
               <td>
                 {item.recyclable ? (
                   <ul className="outputs">
@@ -197,15 +213,12 @@ export function LootTable({
                   onIngredient={onIngredient}
                 />
               </td>
-              <td className="num">{coins(item.recycleValue)}</td>
               <td className="num">
-                {item.recycleRatio == null ? (
-                  '–'
-                ) : (
-                  <span className={item.recycleRatio > 1 ? 'ratio good' : 'ratio'}>
-                    {Math.round(item.recycleRatio * 100)}%
-                  </span>
-                )}
+                <IconValue icon="coins" text={coins(item.recycleValue)} />
+              </td>
+              <td className="num">{item.stackSize ?? '–'}</td>
+              <td className="num">
+                <IconValue icon="weight" text={item.weightText} />
               </td>
               <td>
                 <div className="needs">
