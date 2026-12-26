@@ -1,3 +1,4 @@
+import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
 import type { Entry, LootItem } from '../data/loot.ts'
 
 export type SortKey =
@@ -72,7 +73,13 @@ export function LootTable({ items, sort, onSort, material, onMaterial }: Props) 
                   {col.key ? (
                     <button type="button" onClick={() => onSort(col.key!)}>
                       {col.label}
-                      <span className="sort-arrow">{active ? (sort.dir === 'asc' ? '▲' : '▼') : ''}</span>
+                      {!active ? (
+                        <ArrowUpDown className="sort-icon idle" aria-hidden="true" />
+                      ) : sort.dir === 'asc' ? (
+                        <ArrowUp className="sort-icon" aria-hidden="true" />
+                      ) : (
+                        <ArrowDown className="sort-icon" aria-hidden="true" />
+                      )}
                     </button>
                   ) : (
                     col.label

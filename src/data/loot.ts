@@ -1,5 +1,6 @@
 import lootCsv from '../../data/loot.csv?raw'
 import { parseCsv } from '../lib/csv.ts'
+import { THUMB_DIR, thumbFileName } from '../lib/thumbs.ts'
 
 export interface Entry {
   name: string
@@ -40,14 +41,9 @@ function parseEntries(text: string): Entry[] {
 
 const intOrNull = (text: string) => (text === '' ? null : Number(text))
 
-/**
- * Wiki image URL -> 75px thumbnail that the wiki already serves, e.g.
- * /w/images/5/50/X.png -> /w/images/thumb/5/50/X.png/75px-X.png.webp
- */
-function thumbnail(imageUrl: string): string {
-  const m = imageUrl.match(/^(.*\/w\/images)\/(.+\/([^/]+))$/)
-  return m ? `${m[1]}/thumb/${m[2]}/75px-${m[3]}.webp` : imageUrl
-}
+/** Thumbnail saved in public/thumbs/ by `npm run download:thumbs`. */
+const thumbnail = (imageUrl: string) =>
+  `${import.meta.env.BASE_URL}${THUMB_DIR}/${thumbFileName(imageUrl)}`
 
 function load(): LootItem[] {
   const rows = parseCsv(lootCsv)

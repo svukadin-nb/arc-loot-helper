@@ -5,6 +5,24 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ARC Loot Helper</title>
+    <script>
+      // Apply saved display settings before first paint (see src/lib/settings.ts).
+      // With no saved theme, follow the system's light/dark preference.
+      ;(function () {
+        var saved = {}
+        try {
+          saved = JSON.parse(localStorage.getItem('arc-loot-helper:settings')) || {}
+        } catch (e) {}
+        var root = document.documentElement
+        root.dataset.theme =
+          saved.theme === 'light' || saved.theme === 'dark'
+            ? saved.theme
+            : matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark'
+        root.dataset.fontSize = saved.fontSize === 'large' ? 'large' : 'small'
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

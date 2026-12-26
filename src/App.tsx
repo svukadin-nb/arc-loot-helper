@@ -1,11 +1,19 @@
 import { useMemo, useState } from 'react'
 import { lootItems, type LootItem } from './data/loot.ts'
 import { LootTable, type Sort, type SortKey } from './components/LootTable.tsx'
+import { SettingsBar } from './components/SettingsBar.tsx'
+import { Field, FieldSelect } from './components/Field.tsx'
+import { Combobox } from './components/Combobox.tsx'
+import { Gem, Recycle, RotateCcw, Search, Shapes } from 'lucide-react'
 import './App.css'
 
 const RARITIES = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary']
 
 const CATEGORIES = [...new Set(lootItems.map((i) => i.category))].sort()
+
+/** Recycling outputs are items too, so each has its own thumbnail. */
+const THUMB_BY_NAME = new Map(lootItems.map((i) => [i.name, i.thumbUrl]))
+const materialThumb = (name: string) => THUMB_BY_NAME.get(name)
 
 const MATERIALS = [
   ...new Set(lootItems.flatMap((i) => i.recyclesTo.map((e) => e.name))),
@@ -102,49 +110,49 @@ function App() {
   return (
     <div className="app">
       <header className="header">
-        <h1>ARC Loot Helper</h1>
-        <p className="subtitle">
-          What every item recycles into, and whether recycling it is worth more than selling it.
-        </p>
+        <div>
+          <h1>ARC Loot Helper</h1>
+          <p className="subtitle">
+            What every item recycles into, and whether recycling it is worth more than selling it.
+          </p>
+        </div>
+        <SettingsBar />
       </header>
 
       <section className="filters" aria-label="Filters">
-        <label className="field grow">
-          <span>Search</span>
+        <Field label="Search" icon={Search} grow>
           <input
             type="search"
             placeholder="Item name…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-        </label>
-        <label className="field">
-          <span>Recycles into</span>
-          <select value={material} onChange={(e) => setMaterial(e.target.value)}>
-            <option value="">Any material</option>
-            {MATERIALS.map((m) => (
-              <option key={m}>{m}</option>
-            ))}
-          </select>
-        </label>
-        <label className="field">
-          <span>Category</span>
-          <select value={category} onChange={(e) => setCategory(e.target.value)}>
-            <option value="">All categories</option>
-            {CATEGORIES.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-        </label>
-        <label className="field">
-          <span>Rarity</span>
-          <select value={rarity} onChange={(e) => setRarity(e.target.value)}>
-            <option value="">All rarities</option>
-            {RARITIES.map((r) => (
-              <option key={r}>{r}</option>
-            ))}
-          </select>
-        </label>
+        </Field>
+        <Combobox
+          label="Recycles into"
+          icon={Recycle}
+          value={material}
+          onChange={setMaterial}
+          placeholder="Any material"
+          options={MATERIALS}
+          optionImage={materialThumb}
+        />
+        <FieldSelect
+          label="Category"
+          icon={Shapes}
+          value={category}
+          onChange={setCategory}
+          placeholder="All categories"
+          options={CATEGORIES}
+        />
+        <FieldSelect
+          label="Rarity"
+          icon={Gem}
+          value={rarity}
+          onChange={setRarity}
+          placeholder="All rarities"
+          options={RARITIES}
+        />
         <div className="checks">
           <label className="check">
             <input
@@ -163,6 +171,7 @@ function App() {
         </span>
         {filtersActive && (
           <button type="button" className="link" onClick={resetFilters}>
+            <RotateCcw className="icon" aria-hidden="true" />
             Reset filters
           </button>
         )}
