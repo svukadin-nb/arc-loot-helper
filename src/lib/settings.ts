@@ -28,10 +28,16 @@ function readApplied(): Settings {
   }
 }
 
+/** The page background of each theme (--bg in App.css), for the browser and app bar. */
+const THEME_COLORS: Record<Theme, string> = { dark: '#111317', light: '#f4f5f7' }
+
 function apply(settings: Settings) {
   const root = document.documentElement
   root.dataset.theme = settings.theme
   root.dataset.fontSize = settings.fontSize
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', THEME_COLORS[settings.theme])
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
   } catch {

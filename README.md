@@ -17,6 +17,7 @@ The loot data comes from the [ARC Raiders Wiki loot table](https://arcraiders.wi
 - **Data source and freshness**: the page footer links to the wiki's loot table and shows the date the data was last pulled from it, with a link to the exact wiki revision.
 - **Display settings**: Small or Large text (Large scales the whole layout up by 25%) and a Dark or Light theme. Both are saved in your browser.
 - **Phone layout**: on narrow screens (under 760px) each item is a card showing all its values, with a "Sort by" control instead of column headers; the filters other than search fold behind a Filters button, and text size and theme become two small switches next to the title.
+- **Install it as an app, works offline**: on Android, open the site in Chrome and choose *Install app* (or *Add to Home screen*); on iPhone, Safari's Share → *Add to Home Screen*. It then opens full-screen from its own icon and works with no connection, because the whole site, thumbnails included (about 2.5 MB), is stored on the device. New data reaches it the next time it's opened online: the page reloads onto the new version by itself.
 
 ---
 
@@ -83,6 +84,8 @@ BASE_PATH=/arc-loot-helper/ npm run build
 BASE_PATH=/arc-loot-helper/ npm run preview   # http://localhost:4173/arc-loot-helper/
 ```
 
+The offline service worker only exists in builds, not in `npm run dev`, so test install and offline behaviour with a build and `npm run preview`. After a visit, the preview keeps working with the server stopped, as the app does on a phone with no signal. To start over, clear the site's data in the browser's developer tools (Application → Storage).
+
 ### Project structure
 
 | Path | Contents |
@@ -90,7 +93,8 @@ BASE_PATH=/arc-loot-helper/ npm run preview   # http://localhost:4173/arc-loot-h
 | `data/loot.csv` | The loot data, generated from the wiki. The app imports it at build time. |
 | `data/loot.meta.json` | When the data was pulled and from which wiki page revision. The app shows this as its "last updated" date. |
 | `public/thumbs/` | Item thumbnails, generated from the wiki. |
-| `public/favicon.ico`, `public/apple-touch-icon.png` | The site icon: the ARC Alloy image from the wiki (`ARC_Alloy.png`), cropped square. |
+| `public/favicon.ico`, `public/apple-touch-icon.png`, `public/pwa-*.png`, `public/maskable-icon-512x512.png` | The site and app icons: the ARC Alloy image from the wiki (`ARC_Alloy.png`). The maskable icon has extra margin so Android can crop it to a circle. |
+| `vite.config.ts` | Vite settings, including the app manifest and the offline service worker (vite-plugin-pwa). |
 | `public/icons/` | The wiki's coin and weight icons (`Icon_Coins.png`, `Icon_Weight.png`, 44px), shown next to coin values and weights. |
 | `scripts/` | The data extraction (`extract-loot.ts`; item pages are read by `wikitext.ts`, with recipes parsed in `crafting.ts` and weights in `infobox.ts`), thumbnail download and data check (`check-data.ts`) scripts. |
 | `.github/workflows/` | The GitHub Pages deploy and daily data update workflows. |
@@ -108,7 +112,7 @@ List columns hold `N× Name` entries separated by `; `, e.g. `4× Metal Parts; 6
 
 ### Tech stack
 
-React 19, TypeScript, Vite 8, Oxlint, [cheerio](https://cheerio.js.org/) for parsing the wiki page, and [Lucide](https://lucide.dev/) icons (ISC licence).
+React 19, TypeScript, Vite 8, Oxlint, [cheerio](https://cheerio.js.org/) for parsing the wiki page, [Lucide](https://lucide.dev/) icons (ISC licence), and [vite-plugin-pwa](https://vite-pwa-org.netlify.app/) (Workbox) for the installable, offline app.
 
 ---
 

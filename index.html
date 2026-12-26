@@ -5,6 +5,13 @@
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Every ARC Raiders loot item: what it recycles into, what it is crafted from, and its value."
+    />
+    <!-- Browser and installed-app bar colour: the page background, kept in step with the theme. -->
+    <meta name="theme-color" content="#111317" />
+    <meta name="apple-mobile-web-app-title" content="ARC Loot" />
     <title>ARC Loot Helper</title>
     <script>
       // Apply saved display settings before first paint (see src/lib/settings.ts).
@@ -22,6 +29,9 @@
               ? 'light'
               : 'dark'
         root.dataset.fontSize = saved.fontSize === 'large' ? 'large' : 'small'
+        document
+          .querySelector('meta[name="theme-color"]')
+          .setAttribute('content', root.dataset.theme === 'light' ? '#f4f5f7' : '#111317')
       })()
     </script>
   </head>
