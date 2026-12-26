@@ -49,6 +49,7 @@ Then open http://localhost:5173.
 | `npm run lint` | Lint the code with Oxlint |
 | `npm run extract:loot` | Re-download the wiki's loot table and every item's crafting recipe into `data/loot.csv` (and the pull date into `data/loot.meta.json`) |
 | `npm run download:thumbs` | Download any missing item thumbnails into `public/thumbs/` |
+| `npm run check:data` | Check the loot data is complete and usable (add `-- --baseline old.csv` to compare with earlier data) |
 
 ### Updating the loot data
 
@@ -57,12 +58,29 @@ When the game or the wiki changes, refresh the data and rebuild:
 ```sh
 npm run extract:loot      # fetch the wiki's Loot page and recipes, rewrite data/loot.csv
 npm run download:thumbs   # fetch thumbnails for any new items
+npm run check:data        # make sure nothing is missing or broken
 npm run build
 ```
 
 - `extract:loot` reads the loot table from the wiki's Loot page, then each item's recipe from the `{{Crafting}}` templates in the "Required Materials to Craft" section of its page. It gets the pages' source through the MediaWiki API, 50 pages per request, so all 545 items take 11 requests instead of 545 page downloads.
 - `extract:loot` stops with an error if the wiki's table layout changes (different columns, unreadable quantities), so a layout change never produces a silently wrong CSV. To parse a saved copy of the Loot page instead, use `npm run extract:loot -- --html page.html`; recipes still come from the live wiki.
 - `download:thumbs` only fetches thumbnails that aren't saved yet. Use `-- --force` to re-download all of them, or `-- --prune` to delete ones no item uses any more. It downloads one image at a time, because the wiki rate-limits bursts of requests.
+
+### Deployment and automatic data updates
+
+The app is hosted on GitHub Pages at https://svukadin-nb.github.io/arc-loot-helper/, using two GitHub Actions workflows:
+
+- **Deploy to GitHub Pages** (`.github/workflows/deploy.yml`) checks the data, builds the app and publishes it on every push to `master`. You can also run it by hand from the Actions tab.
+- **Update loot data** (`.github/workflows/update-loot-data.yml`) runs daily at 05:17 UTC, or by hand. It pulls the loot table, recipes and any new thumbnails from the wiki and runs `check:data` against the previous data. If the data changed, it commits it and redeploys the site. If nothing changed, it commits nothing.
+
+If a pull fails, or the new data looks wrong (columns changed, entries unreadable, more than 10% of items, recyclable items or recipes missing), the update run fails, nothing is committed, and the site keeps the last good data. GitHub emails you about failed runs, and the Actions tab shows what went wrong.
+
+Locally the app runs at the server root. The deploy workflow sets `BASE_PATH` so the build works under `/arc-loot-helper/`; to try that build locally:
+
+```sh
+BASE_PATH=/arc-loot-helper/ npm run build
+BASE_PATH=/arc-loot-helper/ npm run preview   # http://localhost:4173/arc-loot-helper/
+```
 
 ### Project structure
 
@@ -71,7 +89,8 @@ npm run build
 | `data/loot.csv` | The loot data, generated from the wiki. The app imports it at build time. |
 | `data/loot.meta.json` | When the data was pulled and from which wiki page revision. The app shows this as its "last updated" date. |
 | `public/thumbs/` | Item thumbnails, generated from the wiki. |
-| `scripts/` | The data extraction (`extract-loot.ts`, with recipe parsing in `crafting.ts`) and thumbnail download scripts. |
+| `scripts/` | The data extraction (`extract-loot.ts`, with recipe parsing in `crafting.ts`), thumbnail download and data check (`check-data.ts`) scripts. |
+| `.github/workflows/` | The GitHub Pages deploy and daily data update workflows. |
 | `src/data/loot.ts` | Loads the CSV and calculates recycle value and recycle %. |
 | `src/components/` | The loot table, the typeable material search, filter fields and display settings. |
 | `src/lib/` | CSV parser, thumbnail file naming and display settings storage. |

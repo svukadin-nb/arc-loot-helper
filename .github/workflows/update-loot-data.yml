@@ -1,0 +1,79 @@
+# Pulls the loot data from the ARC Raiders wiki once a day, checks it, and
+# commits it if it changed, which then redeploys the site.
+#
+# If the pull fails or the data looks wrong (columns changed, items missing,
+# a drop of more than 10% in items), the run fails, nothing is committed,
+# and the site keeps the last good data. GitHub emails you about failed runs.
+name: Update loot data
+
+on:
+  schedule:
+    - cron: '17 5 * * *' # daily at 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write # to commit the updated data
+  actions: write # to start the deploy workflow
+
+concurrency:
+  group: update-loot-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Keep the current data to compare with
+        run: cp data/loot.csv "$RUNNER_TEMP/previous-loot.csv"
+
+      - name: Pull loot table and recipes from the wiki
+        run: npm run extract:loot
+
+      - name: Download thumbnails for new items
+        run: npm run download:thumbs
+
+      - name: Check the pulled data
+        run: npm run check:data -- --baseline "$RUNNER_TEMP/previous-loot.csv"
+
+      - name: Check the app still builds
+        run: npm run build
+
+      - name: Commit if the data changed
+        id: commit
+        run: |
+          # The pull time changes on every run; only the data itself counts as a change.
+          if git diff --quiet -- data/loot.csv && [ -z "$(git status --porcelain -- public/thumbs)" ]; then
+            git checkout -- data/loot.meta.json
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No changes on the wiki since the last update." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/loot.csv data/loot.meta.json public/thumbs
+          git commit -m "Update loot data from the wiki"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          {
+            echo "Loot data updated:"
+            echo '```'
+            git show --stat --format= HEAD
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Pushes made with the workflow's own token don't trigger other workflows,
+      # so start the deploy explicitly.
+      - name: Redeploy the site
+        if: steps.commit.outputs.changed == 'true'
+        run: gh workflow run deploy.yml --ref master
+        env:
+          GH_TOKEN: ${{ github.token }}

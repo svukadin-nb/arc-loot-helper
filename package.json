@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "extract:loot": "node scripts/extract-loot.ts",
-    "download:thumbs": "node scripts/download-thumbs.ts"
+    "download:thumbs": "node scripts/download-thumbs.ts",
+    "check:data": "node scripts/check-data.ts"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",
