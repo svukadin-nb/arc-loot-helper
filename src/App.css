@@ -90,17 +90,26 @@ select {
   margin-bottom: 1.3333rem;
 }
 
-.data-source {
+/* Footer lines: an icon, then text that wraps beside it. */
+.footer-line {
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  margin: -0.4rem 0 1rem;
-  font-size: 0.9rem;
-  color: var(--muted);
 }
 
-.data-source .icon {
+.footer-line .icon {
   margin-top: 0.1rem;
+}
+
+/* Dimmed to match the muted footer text and the book icon. */
+.coin-icon {
+  opacity: 0.6;
+}
+
+/* The coin icon is drawn in white for the game's dark UI: make it dark on light backgrounds. */
+:root[data-theme='light'] .coin-icon {
+  filter: brightness(0);
+  opacity: 0.75;
 }
 
 .data-source a {
@@ -688,4 +697,425 @@ select {
   margin-top: 1.3333rem;
   font-size: 0.85rem;
   color: var(--muted);
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer p + p {
+  margin-top: 0.5rem;
+}
+
+/* Hidden visually but still read by screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Narrow-screen controls: hidden on wide screens, where the toggles, the
+   always-open filters and the sortable column headers do their jobs. */
+.settings-compact,
+.filters-toggle,
+.sort-by {
+  display: none;
+}
+
+.filters-more {
+  display: contents; /* its fields sit in the filter row as if it weren't there */
+}
+
+/* ------------------------------------------------------------------------
+   Narrow screens (phones, small tablets). The breakpoint is in px because
+   media queries can't use the root font size: 760px is where the header,
+   filters and table stop fitting side by side.
+   ------------------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  .app {
+    padding: 1rem 0.8rem 2rem;
+  }
+
+  /* Header: title and the two switches on one row. */
+
+  .header {
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+    line-height: 1.15;
+  }
+
+  .settings {
+    display: none;
+  }
+
+  .settings-compact {
+    display: flex;
+    flex: none;
+    gap: 0.2rem;
+  }
+
+  .switch {
+    padding: 0.2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .switch-track {
+    display: flex;
+    padding: 0.1333rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+
+  .switch-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 999px;
+    color: var(--muted);
+  }
+
+  .switch-option.current {
+    background: var(--surface-2);
+    color: var(--accent);
+  }
+
+  .switch:focus-visible {
+    outline: none;
+  }
+
+  .switch:focus-visible .switch-track {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  /* Filters: search and a "Filters" button; the rest folds out below. */
+
+  .filters {
+    gap: 0.6rem;
+    padding: 0.8rem;
+  }
+
+  .field {
+    min-width: 0;
+  }
+
+  .field.grow {
+    flex: 1 1 0;
+  }
+
+  /* 44px tap targets; 16px text so iOS doesn't zoom in on focus. */
+  .field input,
+  .field select {
+    height: 2.9333rem;
+    font-size: max(1rem, 16px);
+  }
+
+  .field input.combo-input {
+    padding-right: 5.4rem;
+  }
+
+  .combo-clear,
+  .combo-toggle {
+    width: 2.6667rem;
+    height: 2.6667rem;
+  }
+
+  .combo-clear {
+    right: 2.8rem;
+  }
+
+  .combo-toggle {
+    right: 0.1333rem;
+  }
+
+  .combo-list li {
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+  }
+
+  .filters-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2.9333rem;
+    padding: 0 0.7rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    cursor: pointer;
+  }
+
+  .filters-toggle[aria-expanded='true'] .chevron {
+    transform: rotate(180deg);
+  }
+
+  .filters-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+  }
+
+  .badge {
+    min-width: 1.3rem;
+    padding: 0 0.35rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.3rem;
+    text-align: center;
+  }
+
+  .filters-more {
+    display: none;
+  }
+
+  .filters-more.open {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem 0.6rem;
+    flex-basis: 100%;
+  }
+
+  /* The two typeable fields get the full width; category and rarity share a row. */
+  .filters-more > .field:nth-child(-n + 2),
+  .filters-more > .checks {
+    grid-column: 1 / -1;
+  }
+
+  .checks {
+    padding-bottom: 0;
+  }
+
+  .check {
+    min-height: 2.6667rem;
+    gap: 0.6rem;
+  }
+
+  .check input {
+    width: 1.3rem;
+    height: 1.3rem;
+    margin: 0;
+  }
+
+  /* Summary row with the "Sort by" control, which stands in for the headers. */
+
+  .summary {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  .wide-only {
+    display: none;
+  }
+
+  .summary .link {
+    min-height: 2.6667rem;
+  }
+
+  .sort-by {
+    display: flex;
+    gap: 0.3rem;
+    margin-left: auto;
+  }
+
+  .sort-select {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .sort-select .icon {
+    position: absolute;
+    left: 0.6rem;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .sort-select select {
+    height: 2.6667rem;
+    padding: 0 0.6rem 0 2.1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    font-size: max(1rem, 16px);
+  }
+
+  .sort-dir {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6667rem;
+    height: 2.6667rem;
+    padding: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    cursor: pointer;
+  }
+
+  .sort-select select:focus-visible,
+  .sort-dir:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+  }
+
+  /* Items as cards: each table row becomes a grid, each cell labelled with
+     its column name, so nothing needs sideways scrolling. */
+
+  .table-wrap {
+    overflow: visible;
+    background: none;
+    border: none;
+    border-radius: 0;
+  }
+
+  .loot-table,
+  .loot-table tbody {
+    display: block;
+  }
+
+  .loot-table thead {
+    display: none;
+  }
+
+  .loot-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'item item'
+      'rarity category'
+      'sell value'
+      'stack weight'
+      'recycles recycles'
+      'crafted crafted'
+      'needs needs';
+    /* Rows are spaced by the cells' top margin rather than a row gap, so the
+       rows of left-out cells (below) take no space. */
+    column-gap: 0.8rem;
+    margin-bottom: 0.7rem;
+    padding: 0.9rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.6667rem;
+  }
+
+  .loot-table tbody tr:hover {
+    background: var(--surface);
+  }
+
+  .loot-table tbody tr:hover .entry-thumb {
+    background: var(--surface-2);
+  }
+
+  .loot-table td {
+    display: block;
+    margin-top: 0.8rem;
+    padding: 0;
+    border: none;
+    text-align: left !important; /* also over .num */
+  }
+
+  .loot-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .c-item {
+    grid-area: item;
+  }
+  .loot-table td.c-item {
+    margin-top: 0;
+  }
+  .c-rarity {
+    grid-area: rarity;
+  }
+  .c-category {
+    grid-area: category;
+  }
+  .c-sell {
+    grid-area: sell;
+  }
+  .c-value {
+    grid-area: value;
+  }
+  .c-stack {
+    grid-area: stack;
+  }
+  .c-weight {
+    grid-area: weight;
+  }
+  .c-recycles {
+    grid-area: recycles;
+  }
+  .c-crafted {
+    grid-area: crafted;
+  }
+  .c-needs {
+    grid-area: needs;
+  }
+
+  /* No rarity, no recipe or no uses: leave the cell out rather than show an empty label. */
+  .loot-table td.c-rarity:empty,
+  .loot-table td.c-crafted:not(:has(.recipes)),
+  .loot-table td.c-needs:has(.needs:empty) {
+    display: none;
+  }
+
+  .item {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .item img {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+
+  .loot-table .icon-value-text {
+    min-width: 0;
+  }
+
+  .outputs li {
+    min-width: 0;
+  }
+
+  .empty {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.6667rem;
+  }
+}
+
+/* Wider phones and small tablets: the four numbers fit on one row. */
+@media (min-width: 521px) and (max-width: 760px) {
+  .loot-table tr {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      'item item item item'
+      'rarity category category category'
+      'sell value stack weight'
+      'recycles recycles crafted crafted'
+      'needs needs needs needs';
+  }
 }

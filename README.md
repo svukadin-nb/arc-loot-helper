@@ -14,8 +14,9 @@ The loot data comes from the [ARC Raiders Wiki loot table](https://arcraiders.wi
 - **Needed for**: badges for items used in the Workshop, Quests or Projects, so you know what to keep. Hover a badge to see what exactly needs the item, and how many.
 - **"Recycles into" search**: type any part of a material's name (e.g. "seeds" finds Assorted Seeds) to list every item that recycles into it. Clicking a material in the table does the same.
 - **Filters and sorting**: search by item name (type to filter the table by any part of a name, or pick one item from the list, which only offers items matching the other filters), filter by category, rarity and recyclable-only, and sort by any column. Your filters and sort order are saved in your browser, so they're still there after a reload or when you come back.
-- **Data source and freshness**: the page links to the wiki's loot table and shows the date the data was last pulled from it, with a link to the exact wiki revision.
+- **Data source and freshness**: the page footer links to the wiki's loot table and shows the date the data was last pulled from it, with a link to the exact wiki revision.
 - **Display settings**: Small or Large text (Large scales the whole layout up by 25%) and a Dark or Light theme. Both are saved in your browser.
+- **Phone layout**: on narrow screens (under 760px) each item is a card showing all its values, with a "Sort by" control instead of column headers; the filters other than search fold behind a Filters button, and text size and theme become two small switches next to the title.
 
 ---
 
@@ -94,7 +95,7 @@ BASE_PATH=/arc-loot-helper/ npm run preview   # http://localhost:4173/arc-loot-h
 | `scripts/` | The data extraction (`extract-loot.ts`; item pages are read by `wikitext.ts`, with recipes parsed in `crafting.ts` and weights in `infobox.ts`), thumbnail download and data check (`check-data.ts`) scripts. |
 | `.github/workflows/` | The GitHub Pages deploy and daily data update workflows. |
 | `src/data/loot.ts` | Loads the CSV and calculates recycle value. |
-| `src/components/` | The loot table, the typeable material search, filter fields and display settings. |
+| `src/components/` | The loot table and its columns (`columns.ts`), the typeable dropdowns, filter fields and display settings. |
 | `src/lib/` | CSV parser, thumbnail file naming, and saving display settings and filters in the browser. |
 
 #### `data/loot.csv` columns

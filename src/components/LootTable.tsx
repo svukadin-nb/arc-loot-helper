@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
 import { thumbForName, type Entry, type LootItem, type Recipe } from '../data/loot.ts'
+import { COLUMNS } from './columns.ts'
 
 export type SortKey =
   | 'name'
@@ -15,34 +16,6 @@ export interface Sort {
   dir: 'asc' | 'desc'
 }
 
-interface Column {
-  key: SortKey | null
-  label: string
-  numeric?: boolean
-  title?: string
-}
-
-const COLUMNS: Column[] = [
-  { key: 'name', label: 'Item' },
-  { key: 'rarity', label: 'Rarity' },
-  { key: 'category', label: 'Category' },
-  { key: 'sellPrice', label: 'Sell', numeric: true },
-  { key: null, label: 'Recycles to' },
-  {
-    key: null,
-    label: 'Crafted from',
-    title: 'Ingredients for one craft, from the item’s wiki page',
-  },
-  {
-    key: 'recycleValue',
-    label: 'Recycle value',
-    numeric: true,
-    title: 'Sum of the recycling outputs’ sell prices',
-  },
-  { key: 'stackSize', label: 'Stack size', numeric: true },
-  { key: 'weight', label: 'Weight', numeric: true, title: 'Weight of one item, from its wiki page' },
-  { key: null, label: 'Needed for' },
-]
 
 /** The wiki's icons for coin amounts and weights, in public/icons/. */
 const ICONS = {
@@ -169,22 +142,24 @@ export function LootTable({
         <tbody>
           {items.map((item) => (
             <tr key={item.name}>
-              <td>
+              <td className="c-item">
                 <a className="item" href={item.wikiUrl} target="_blank" rel="noreferrer">
                   <img src={item.thumbUrl} alt="" width={40} height={40} loading="lazy" />
                   <span>{item.name}</span>
                 </a>
               </td>
-              <td>
+              <td className="c-rarity" data-label="Rarity">
                 {item.rarity && (
                   <span className={`rarity rarity-${item.rarity.toLowerCase()}`}>{item.rarity}</span>
                 )}
               </td>
-              <td className="muted">{item.category}</td>
-              <td className="num">
+              <td className="c-category muted" data-label="Category">
+                {item.category}
+              </td>
+              <td className="c-sell num" data-label="Sell">
                 <IconValue icon="coins" text={coins(item.sellPrice)} />
               </td>
-              <td>
+              <td className="c-recycles" data-label="Recycles to">
                 {item.recyclable ? (
                   <ul className="outputs">
                     {item.recyclesTo.map((e) => (
@@ -206,21 +181,23 @@ export function LootTable({
                   <span className="muted">Not recyclable</span>
                 )}
               </td>
-              <td>
+              <td className="c-crafted" data-label="Crafted from">
                 <CraftedFrom
                   recipes={item.craftedFrom}
                   ingredient={ingredient}
                   onIngredient={onIngredient}
                 />
               </td>
-              <td className="num">
+              <td className="c-value num" data-label="Recycle value">
                 <IconValue icon="coins" text={coins(item.recycleValue)} />
               </td>
-              <td className="num">{item.stackSize ?? '–'}</td>
-              <td className="num">
+              <td className="c-stack num" data-label="Stack size">
+                {item.stackSize ?? '–'}
+              </td>
+              <td className="c-weight num" data-label="Weight">
                 <IconValue icon="weight" text={item.weightText} />
               </td>
-              <td>
+              <td className="c-needs" data-label="Needed for">
                 <div className="needs">
                   {item.usesWorkshop.length > 0 && (
                     <span className="tag tag-workshop" title={listTitle(item.usesWorkshop)}>
