@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
-import type { Entry, LootItem } from '../data/loot.ts'
+import { thumbForName, type Entry, type LootItem, type Recipe } from '../data/loot.ts'
 
 export type SortKey =
   | 'name'
@@ -28,6 +28,11 @@ const COLUMNS: Column[] = [
   { key: 'sellPrice', label: 'Sell', numeric: true },
   { key: null, label: 'Recycles to' },
   {
+    key: null,
+    label: 'Crafted from',
+    title: 'Ingredients for one craft, from the item’s wiki page',
+  },
+  {
     key: 'recycleValue',
     label: 'Recycle value',
     numeric: true,
@@ -47,15 +52,73 @@ const coins = (n: number | null) => (n == null ? '–' : n.toLocaleString('en-US
 const listTitle = (entries: Entry[]) =>
   entries.map((e) => `${e.name} (${e.quantity}×)`).join('\n')
 
+/** Small thumbnail for an ingredient or output; an empty box if it isn't an item. */
+function EntryThumb({ name }: { name: string }) {
+  const src = thumbForName(name)
+  return src ? (
+    <img className="entry-thumb" src={src} alt="" width={24} height={24} loading="lazy" />
+  ) : (
+    <span className="entry-thumb" aria-hidden="true" />
+  )
+}
+
+function CraftedFrom({
+  recipes,
+  ingredient,
+  onIngredient,
+}: {
+  recipes: Recipe[]
+  ingredient: string
+  onIngredient: (name: string) => void
+}) {
+  if (recipes.length === 0) return <span className="muted">–</span>
+  return (
+    <div className="recipes">
+      {recipes.map((recipe, i) => (
+        <div className="recipe" key={i}>
+          {i > 0 && <div className="recipe-or">or</div>}
+          <ul className="outputs">
+            {recipe.ingredients.map((e) => (
+              <li key={e.name}>
+                <EntryThumb name={e.name} />
+                <span className="qty">{e.quantity}×</span>
+                <button
+                  type="button"
+                  className={e.name === ingredient ? 'material active' : 'material'}
+                  title={`Show items crafted from ${e.name}`}
+                  onClick={() => onIngredient(e.name)}
+                >
+                  {e.name}
+                </button>
+              </li>
+            ))}
+          </ul>
+          {recipe.quantity > 1 && <div className="recipe-makes">makes {recipe.quantity}</div>}
+        </div>
+      ))}
+    </div>
+  )
+}
+
 interface Props {
   items: LootItem[]
   sort: Sort
   onSort: (key: SortKey) => void
   material: string
   onMaterial: (name: string) => void
+  ingredient: string
+  onIngredient: (name: string) => void
 }
 
-export function LootTable({ items, sort, onSort, material, onMaterial }: Props) {
+export function LootTable({
+  items,
+  sort,
+  onSort,
+  material,
+  onMaterial,
+  ingredient,
+  onIngredient,
+}: Props) {
   return (
     <div className="table-wrap">
       <table className="loot-table">
@@ -110,7 +173,8 @@ export function LootTable({ items, sort, onSort, material, onMaterial }: Props) 
                   <ul className="outputs">
                     {item.recyclesTo.map((e) => (
                       <li key={e.name}>
-                        <span className="qty">{e.quantity}×</span>{' '}
+                        <EntryThumb name={e.name} />
+                        <span className="qty">{e.quantity}×</span>
                         <button
                           type="button"
                           className={e.name === material ? 'material active' : 'material'}
@@ -125,6 +189,13 @@ export function LootTable({ items, sort, onSort, material, onMaterial }: Props) 
                 ) : (
                   <span className="muted">Not recyclable</span>
                 )}
+              </td>
+              <td>
+                <CraftedFrom
+                  recipes={item.craftedFrom}
+                  ingredient={ingredient}
+                  onIngredient={onIngredient}
+                />
               </td>
               <td className="num">{coins(item.recycleValue)}</td>
               <td className="num">

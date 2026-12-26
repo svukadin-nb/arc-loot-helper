@@ -1,22 +1,33 @@
 import { useMemo, useState } from 'react'
-import { lootItems, type LootItem } from './data/loot.ts'
+import { lootItems, lootMeta, thumbForName, type LootItem } from './data/loot.ts'
 import { LootTable, type Sort, type SortKey } from './components/LootTable.tsx'
 import { SettingsBar } from './components/SettingsBar.tsx'
 import { Field, FieldSelect } from './components/Field.tsx'
 import { Combobox } from './components/Combobox.tsx'
-import { Gem, Recycle, RotateCcw, Search, Shapes } from 'lucide-react'
+import { BookOpen, Gem, Hammer, Recycle, RotateCcw, Search, Shapes } from 'lucide-react'
 import './App.css'
 
 const RARITIES = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary']
 
 const CATEGORIES = [...new Set(lootItems.map((i) => i.category))].sort()
 
-/** Recycling outputs are items too, so each has its own thumbnail. */
-const THUMB_BY_NAME = new Map(lootItems.map((i) => [i.name, i.thumbUrl]))
-const materialThumb = (name: string) => THUMB_BY_NAME.get(name)
+const PULLED_DATE = lootMeta.pulledAt.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+})
+const PULLED_DETAIL =
+  `Pulled ${lootMeta.pulledAt.toLocaleString('en-GB')}` +
+  (lootMeta.revisionId == null ? '' : ` from wiki revision ${lootMeta.revisionId}`)
 
 const MATERIALS = [
   ...new Set(lootItems.flatMap((i) => i.recyclesTo.map((e) => e.name))),
+].sort()
+
+const INGREDIENTS = [
+  ...new Set(
+    lootItems.flatMap((i) => i.craftedFrom.flatMap((r) => r.ingredients.map((e) => e.name))),
+  ),
 ].sort()
 
 /** Numeric columns start descending (biggest first); text columns ascending. */
@@ -67,6 +78,7 @@ function App() {
   const [category, setCategory] = useState('')
   const [rarity, setRarity] = useState('')
   const [material, setMaterial] = useState('')
+  const [ingredient, setIngredient] = useState('')
   const [recyclableOnly, setRecyclableOnly] = useState(true)
   const [sort, setSort] = useState<Sort>({ key: 'name', dir: 'asc' })
 
@@ -78,11 +90,17 @@ function App() {
         if (category && item.category !== category) return false
         if (rarity && item.rarity !== rarity) return false
         if (material && !item.recyclesTo.some((e) => e.name === material)) return false
+        if (
+          ingredient &&
+          !item.craftedFrom.some((r) => r.ingredients.some((e) => e.name === ingredient))
+        ) {
+          return false
+        }
         if (recyclableOnly && !item.recyclable) return false
         return true
       })
       .sort((a, b) => compare(a, b, sort))
-  }, [search, category, rarity, material, recyclableOnly, sort])
+  }, [search, category, rarity, material, ingredient, recyclableOnly, sort])
 
   const handleSort = (key: SortKey) =>
     setSort((prev) =>
@@ -97,27 +115,48 @@ function App() {
   }
 
   const filtersActive =
-    search || category || rarity || material || !recyclableOnly
+    search || category || rarity || material || ingredient || !recyclableOnly
 
   const resetFilters = () => {
     setSearch('')
     setCategory('')
     setRarity('')
     setMaterial('')
+    setIngredient('')
     setRecyclableOnly(true)
   }
 
   return (
     <div className="app">
       <header className="header">
-        <div>
-          <h1>ARC Loot Helper</h1>
-          <p className="subtitle">
-            What every item recycles into, and whether recycling it is worth more than selling it.
-          </p>
-        </div>
+        <h1>ARC Loot Helper</h1>
         <SettingsBar />
       </header>
+
+      <p className="data-source">
+        <BookOpen className="icon" aria-hidden="true" />
+        <span>
+          All item data is pulled from the{' '}
+          <a href={lootMeta.source} target="_blank" rel="noreferrer">
+            ARC Raiders Wiki loot table
+          </a>
+          . Last updated from the wiki:{' '}
+          <time dateTime={lootMeta.pulledAt.toISOString()} title={PULLED_DETAIL}>
+            {PULLED_DATE}
+          </time>
+          {lootMeta.revisionUrl && (
+            <>
+              {' '}
+              (
+              <a href={lootMeta.revisionUrl} target="_blank" rel="noreferrer">
+                revision {lootMeta.revisionId}
+              </a>
+              )
+            </>
+          )}
+          .
+        </span>
+      </p>
 
       <section className="filters" aria-label="Filters">
         <Field label="Search" icon={Search} grow>
@@ -135,7 +174,16 @@ function App() {
           onChange={setMaterial}
           placeholder="Any material"
           options={MATERIALS}
-          optionImage={materialThumb}
+          optionImage={thumbForName}
+        />
+        <Combobox
+          label="Crafted from"
+          icon={Hammer}
+          value={ingredient}
+          onChange={setIngredient}
+          placeholder="Any ingredient"
+          options={INGREDIENTS}
+          optionImage={thumbForName}
         />
         <FieldSelect
           label="Category"
@@ -183,14 +231,13 @@ function App() {
         onSort={handleSort}
         material={material}
         onMaterial={handleMaterial}
+        ingredient={ingredient}
+        onIngredient={setIngredient}
       />
 
       <footer className="footer">
-        Data from the{' '}
-        <a href="https://arcraiders.wiki/wiki/Loot" target="_blank" rel="noreferrer">
-          ARC Raiders Wiki loot table
-        </a>
-        . Recycle value uses the outputs’ sell prices.
+        Recycle value is what an item’s recycling outputs sell for. Unofficial fan project, not
+        affiliated with the game’s developers or the wiki.
       </footer>
     </div>
   )

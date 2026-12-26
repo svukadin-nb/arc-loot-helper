@@ -1,9 +1,16 @@
 import lootCsv from '../../data/loot.csv?raw'
+import lootMetaJson from '../../data/loot.meta.json'
 import { parseCsv } from '../lib/csv.ts'
 import { THUMB_DIR, thumbFileName } from '../lib/thumbs.ts'
 
 export interface Entry {
   name: string
+  quantity: number
+}
+
+export interface Recipe {
+  ingredients: Entry[]
+  /** How many items one craft makes. */
   quantity: number
 }
 
@@ -24,6 +31,8 @@ export interface LootItem {
   recycleValue: number | null
   /** recycleValue / sellPrice, e.g. 0.4 = recycling yields 40% of the sell price. */
   recycleRatio: number | null
+  /** Crafting recipes; more than one when the wiki lists alternatives. Empty if not craftable. */
+  craftedFrom: Recipe[]
   usesWorkshop: Entry[]
   usesQuests: Entry[]
   usesProjects: Entry[]
@@ -40,6 +49,23 @@ function parseEntries(text: string): Entry[] {
 }
 
 const intOrNull = (text: string) => (text === '' ? null : Number(text))
+
+/**
+ * crafted_from "1× Durable Cloth; 1× Great Mullein | 14× Fabric; 1× Great Mullein"
+ * with crafted_qty "1 | 1" -> one Recipe per alternative.
+ */
+function parseRecipes(craftedFrom: string, craftedQty: string): Recipe[] {
+  if (!craftedFrom) return []
+  const ingredients = craftedFrom.split(' | ')
+  const quantities = craftedQty.split(' | ')
+  if (quantities.length !== ingredients.length) {
+    throw new Error(`crafted_qty "${craftedQty}" doesn't match crafted_from "${craftedFrom}"`)
+  }
+  return ingredients.map((text, i) => ({
+    ingredients: parseEntries(text),
+    quantity: Number(quantities[i]),
+  }))
+}
 
 /** Thumbnail saved in public/thumbs/ by `npm run download:thumbs`. */
 const thumbnail = (imageUrl: string) =>
@@ -75,6 +101,7 @@ function load(): LootItem[] {
       recyclesTo,
       recycleValue,
       recycleRatio: recycleValue != null && sellPrice ? recycleValue / sellPrice : null,
+      craftedFrom: parseRecipes(r.crafted_from, r.crafted_qty),
       usesWorkshop: parseEntries(r.uses_workshop),
       usesQuests: parseEntries(r.uses_quests),
       usesProjects: parseEntries(r.uses_projects),
@@ -83,3 +110,32 @@ function load(): LootItem[] {
 }
 
 export const lootItems: LootItem[] = load()
+
+const thumbByName = new Map(lootItems.map((i) => [i.name, i.thumbUrl]))
+
+/**
+ * Thumbnail of the item with this name, e.g. for an ingredient or recycling
+ * output. Undefined for things that aren't items (e.g. Research Points).
+ */
+export const thumbForName = (name: string) => thumbByName.get(name)
+
+/** When and from where data/loot.csv was pulled (written by scripts/extract-loot.ts). */
+export interface LootMeta {
+  /** The wiki page the data comes from. */
+  source: string
+  pulledAt: Date
+  /** The wiki page revision the data was taken from, if known. */
+  revisionId: number | null
+  /** Link to exactly that revision of the page, if known. */
+  revisionUrl: string | null
+}
+
+export const lootMeta: LootMeta = {
+  source: lootMetaJson.source,
+  pulledAt: new Date(lootMetaJson.pulledAt),
+  revisionId: lootMetaJson.revisionId,
+  revisionUrl:
+    lootMetaJson.revisionId == null
+      ? null
+      : `${new URL(lootMetaJson.source).origin}/w/index.php?oldid=${lootMetaJson.revisionId}`,
+}
