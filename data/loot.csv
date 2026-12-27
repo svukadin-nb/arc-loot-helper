@@ -232,6 +232,7 @@ Epoxy Bucket,https://arcraiders.wiki/wiki/Epoxy_Bucket,https://arcraiders.wiki/w
 Equatorial Sundial,https://arcraiders.wiki/wiki/Equatorial_Sundial,https://arcraiders.wiki/w/images/8/8c/Equatorial_Sundial.png,Rare,3,Trinket,3000,3,0.5,false,,,,,1× Clean Hands,
 Exodus Modules,https://arcraiders.wiki/wiki/Exodus_Modules,https://arcraiders.wiki/w/images/1/1b/Exodus_Modules.png,Epic,4,Topside Material,2750,3,1.0,true,2× Magnet; 2× Processor,,,,,1× Expedition 1; 1× Expedition 2; 1× Expedition 3; 2× Expedition 4; 5× Trophy Display
 Exodus Technical Handbook,https://arcraiders.wiki/wiki/Exodus_Technical_Handbook,https://arcraiders.wiki/w/images/a/a3/Exodus_Technical_Handbook.png,Rare,3,Research Item,1000,5,0.5,false,,,,3× Research Station 3,,
+Expired Override Code,https://arcraiders.wiki/wiki/Expired_Override_Code,https://arcraiders.wiki/w/images/e/e5/Expired_Override_Code.png,Common,1,Key,100,1,0.5,false,,,,,,
 Expired Pasta,https://arcraiders.wiki/wiki/Expired_Pasta,https://arcraiders.wiki/w/images/9/91/Expired_Pasta.png,Common,1,Trinket,1000,15,0.1,false,,,,,,2× Flickering Flames 2026
 Expired Respirator,https://arcraiders.wiki/wiki/Expired_Respirator,https://arcraiders.wiki/w/images/b/ba/Expired_Respirator.png,Rare,3,Recyclable,640,3,2.0,true,4× Fabric; 8× Rubber Parts,,,,,3× Trophy Display
 Expired Security Code,https://arcraiders.wiki/wiki/Expired_Security_Code,https://arcraiders.wiki/w/images/0/0f/Expired_Security_Code.png,,,Key,10,,0.5,false,,,,,,
@@ -489,7 +490,6 @@ Stella Montis Medical Storage Key,https://arcraiders.wiki/wiki/Stella_Montis_Med
 Stella Montis Security Checkpoint Key,https://arcraiders.wiki/wiki/Stella_Montis_Security_Checkpoint_Key,https://arcraiders.wiki/w/images/1/19/Stella_Montis_Key.png,Rare,3,Key,100,1,0.25,false,,,,,,
 Stencil Parts,https://arcraiders.wiki/wiki/Stencil_Parts,https://arcraiders.wiki/w/images/6/67/Stencil_Parts.png,Epic,4,Basic Material,1,500,0.1,false,,,,,,
 Sterilized Bandage,https://arcraiders.wiki/wiki/Sterilized_Bandage,https://arcraiders.wiki/w/images/9/99/Sterilized_Bandage.png,Rare,3,Quick Use,2000,3,0.2,true,1× Antiseptic; 1× Fabric,2× Durable Cloth; 1× Antiseptic,1,,,
-Expired Override Code,https://arcraiders.wiki/wiki/Expired_Override_Code,https://arcraiders.wiki/w/images/6/67/Storm_Hut_Override_Code.png,Common,1,Key,100,1,0.5,false,,,,,,
 Storm Hut Override Code,https://arcraiders.wiki/wiki/Storm_Hut_Override_Code,https://arcraiders.wiki/w/images/6/67/Storm_Hut_Override_Code.png,Rare,3,Key,0,1,0.5,false,,,,,,
 Surge Coil,https://arcraiders.wiki/wiki/Surge_Coil,https://arcraiders.wiki/w/images/5/5b/Surge_Coil.png,Rare,3,Quick Use,2100,3,0.4,true,1× Electrical Components; 1× Sensors,1× Electrical Components; 1× Sensors; 1× Hornet Driver,1,,,
 Surge Shield Recharger,https://arcraiders.wiki/wiki/Surge_Shield_Recharger,https://arcraiders.wiki/w/images/c/c9/Surge_Shield_Recharger.png,Rare,3,Quick Use,1200,5,0.2,true,1× Electrical Components,1× Electrical Components; 1× Advanced ARC Powercell,1,,,
