@@ -3,7 +3,7 @@ Acoustic Guitar,https://arcraiders.wiki/wiki/Acoustic_Guitar,https://arcraiders.
 Adrenaline Shot,https://arcraiders.wiki/wiki/Adrenaline_Shot,https://arcraiders.wiki/w/images/1/1b/Adrenaline_Shot.png,Common,1,Quick Use,300,5,0.2,true,1× Chemicals; 1× Plastic Parts,3× Chemicals; 3× Plastic Parts,1,,,
 Advanced ARC Powercell,https://arcraiders.wiki/wiki/Advanced_ARC_Powercell,https://arcraiders.wiki/w/images/3/31/Advanced_ARC_Powercell.png,Rare,3,Topside Material,640,5,0.5,true,2× ARC Powercell,,,,,
 Advanced Camera,https://arcraiders.wiki/wiki/Advanced_Camera,https://arcraiders.wiki/w/images/e/ed/Advanced_Camera.png,Rare,3,Quick Use,1000,1,0.5,true,1× Calculator,1× Camera Lens; 1× Calculator; 1× Electrical Components,1,,,
-Advanced Electrical Components,https://arcraiders.wiki/wiki/Advanced_Electrical_Components,https://arcraiders.wiki/w/images/9/9b/Advanced_Electrical_Components.png,Rare,3,Refined Material,1750,5,1.0,true,1× Electrical Components; 1× Wires,3× Wires; 2× Electrical Components,1,5× Gear Bench 3; 5× Utility Station 3,,5× Expedition 1; 5× Expedition 2; 5× Expedition 3; 5× Expedition 4; 5× Flickering Flames 2026; 3× Outpost
+Advanced Electrical Components,https://arcraiders.wiki/wiki/Advanced_Electrical_Components,https://arcraiders.wiki/w/images/9/9b/Advanced_Electrical_Components.png,Rare,3,Refined Material,1750,5,1.0,true,1× Electrical Components; 1× Wires,3× Wires; 2× Electrical Components,1,5× Gear Bench 3; 5× Utility Station 3,,5× Expedition 1; 5× Expedition 2; 5× Expedition 3; 5× Expedition 4; 3× Outpost
 Advanced Mechanical Components,https://arcraiders.wiki/wiki/Advanced_Mechanical_Components,https://arcraiders.wiki/w/images/2/25/Advanced_Mechanical_Components.png,Rare,3,Refined Material,1750,5,1.0,true,1× Mechanical Components; 1× Steel Spring,2× Steel Spring; 2× Mechanical Components,1,5× Gunsmith 3,,5× Expedition 5
 Agave Juice,https://arcraiders.wiki/wiki/Agave_Juice,https://arcraiders.wiki/w/images/a/a8/Agave_Juice.png,Common,1,Quick Use,1800,5,0.2,false,,1× Agave; 1× Empty Wine Bottle,1,,,
 Agave,https://arcraiders.wiki/wiki/Agave,https://arcraiders.wiki/w/images/4/47/Agave.png,Uncommon,2,Nature,1000,10,0.2,true,3× Assorted Seeds,,,,,
@@ -45,13 +45,13 @@ Barricade Kit,https://arcraiders.wiki/wiki/Barricade_Kit,https://arcraiders.wiki
 Basic Camera,https://arcraiders.wiki/wiki/Basic_Camera,https://arcraiders.wiki/w/images/2/2d/Basic_Camera.png,Uncommon,2,Quick Use,640,1,0.5,true,5× Plastic Parts,8× Plastic Parts; 1× Wires,1,,,
 Bastion Cell,https://arcraiders.wiki/wiki/Bastion_Cell,https://arcraiders.wiki/w/images/0/06/Bastion_Cell.png,Epic,4,Recyclable,3000,3,1.0,true,1× Advanced Mechanical Components; 3× ARC Alloy,,,6× Gear Bench 3,1× Settled in Full,5× Expedition 5; 5× Trophy Display
 Battered Paperback,https://arcraiders.wiki/wiki/Battered_Paperback,https://arcraiders.wiki/w/images/f/f7/Battered_Paperback.png,Common,1,Research Item,270,5,0.5,false,,,,5× Research Station 1,,
-Battery,https://arcraiders.wiki/wiki/Battery,https://arcraiders.wiki/w/images/6/6d/Battery.png,Uncommon,2,Topside Material,250,15,0.25,true,2× Metal Parts,,,,2× After Rain Comes; 1× Clamoring for Attention; 1× Trash Into Treasure,30× Expedition 1; 30× Expedition 2; 25× Expedition 3; 10× Flickering Flames 2026
+Battery,https://arcraiders.wiki/wiki/Battery,https://arcraiders.wiki/w/images/6/6d/Battery.png,Uncommon,2,Topside Material,250,15,0.25,true,2× Metal Parts,,,,2× After Rain Comes; 1× Clamoring for Attention; 1× Trash Into Treasure,30× Expedition 1; 30× Expedition 2; 25× Expedition 3
 Bicycle Pump,https://arcraiders.wiki/wiki/Bicycle_Pump,https://arcraiders.wiki/w/images/f/fa/Bicycle_Pump.png,Rare,3,Recyclable,2000,3,3.0,true,10× Metal Parts; 4× Canister,,,,1× The League,
 Binoculars,https://arcraiders.wiki/wiki/Binoculars,https://arcraiders.wiki/w/images/7/74/Binoculars.png,Common,1,Quick Use,640,1,0.5,true,2× Rubber Parts; 4× Plastic Parts,8× Plastic Parts; 4× Rubber Parts,1,,,
 Integrated Binoculars,https://arcraiders.wiki/wiki/Integrated_Binoculars,https://arcraiders.wiki/w/images/7/74/Binoculars.png,Common,1,Quick Use,0,,0.0,false,,,,,,
 Blaze Grenade Trap,https://arcraiders.wiki/wiki/Blaze_Grenade_Trap,https://arcraiders.wiki/w/images/a/af/Blaze_Grenade_Trap.png,Rare,3,Quick Use,1000,3,0.3,false,,1× Wires; 1× Blaze Grenade,1,,,
 Blaze Grenade,https://arcraiders.wiki/wiki/Blaze_Grenade,https://arcraiders.wiki/w/images/2/24/Blaze_Grenade.png,Rare,3,Quick Use,1600,5,0.2,true,2× Oil; 4× Metal Parts,1× Explosive Compound; 2× Oil,1,,,
-Bloated Tuna Can,https://arcraiders.wiki/wiki/Bloated_Tuna_Can,https://arcraiders.wiki/w/images/0/01/Bloated_Tuna_Can.png,Common,1,Trinket,1000,15,0.2,false,,,,,,2× Flickering Flames 2026
+Bloated Tuna Can,https://arcraiders.wiki/wiki/Bloated_Tuna_Can,https://arcraiders.wiki/w/images/0/01/Bloated_Tuna_Can.png,Common,1,Trinket,1000,15,0.2,false,,,,,,
 Blue Gate Cellar Key,https://arcraiders.wiki/wiki/Blue_Gate_Cellar_Key,https://arcraiders.wiki/w/images/7/7c/Blue_Gate_Key_Variant_1.png,Rare,3,Key,100,1,0.25,false,,,,,,
 Blue Gate Village Key,https://arcraiders.wiki/wiki/Blue_Gate_Village_Key,https://arcraiders.wiki/w/images/7/7c/Blue_Gate_Key_Variant_1.png,Uncommon,2,Key,100,1,0.25,false,,,,,,
 Blue Gate Communication Tower Key,https://arcraiders.wiki/wiki/Blue_Gate_Communication_Tower_Key,https://arcraiders.wiki/w/images/d/de/Blue_Gate_Key_Variant_2.png,Rare,3,Key,100,1,0.25,false,,,,,,
@@ -155,7 +155,7 @@ Broken Guidance System,https://arcraiders.wiki/wiki/Broken_Guidance_System,https
 Broken Handheld Radio,https://arcraiders.wiki/wiki/Broken_Handheld_Radio,https://arcraiders.wiki/w/images/3/3b/Broken_Handheld_Radio.png,Rare,3,Recyclable,2000,3,3.0,true,2× Wires; 3× Sensors,,,,,
 Broken Taser,https://arcraiders.wiki/wiki/Broken_Taser,https://arcraiders.wiki/w/images/1/18/Broken_Taser.png,Rare,3,Recyclable,1000,3,2.0,true,2× Battery; 2× Wires,,,,,
 Bronze Statuette,https://arcraiders.wiki/wiki/Bronze_Statuette,https://arcraiders.wiki/w/images/d/d2/Bronze_Statuette.png,Legendary,5,Trinket,10000,25,0.5,false,,,,,,
-Bully Fragmenter,https://arcraiders.wiki/wiki/Bully_Fragmenter,https://arcraiders.wiki/w/images/f/fe/Bully_Fragmenter.png,Epic,4,Recyclable,5000,3,0.4,true,1× ARC Alloy; 1× Explosive Compound,,,6× Research Station 3,"1× Bait, Fetch, Blast",2× Flickering Flames 2026
+Bully Fragmenter,https://arcraiders.wiki/wiki/Bully_Fragmenter,https://arcraiders.wiki/w/images/f/fe/Bully_Fragmenter.png,Epic,4,Recyclable,5000,3,0.4,true,1× ARC Alloy; 1× Explosive Compound,,,6× Research Station 3,"1× Bait, Fetch, Blast",
 Bureau Desk Lamp,https://arcraiders.wiki/wiki/Bureau_Desk_Lamp,https://arcraiders.wiki/w/images/b/bc/Bureau_Desk_Lamp.png,Uncommon,2,Trinket,1000,1,0.5,false,,,,,,
 Buried City Hospital Key,https://arcraiders.wiki/wiki/Buried_City_Hospital_Key,https://arcraiders.wiki/w/images/1/11/Buried_City_Key.png,Rare,3,Key,100,1,0.25,false,,,,,,
 Buried City JKV Employee Access Card,https://arcraiders.wiki/wiki/Buried_City_JKV_Employee_Access_Card,https://arcraiders.wiki/w/images/1/11/Buried_City_Key.png,Uncommon,2,Key,100,1,0.25,false,,,,,,
@@ -167,7 +167,7 @@ Cable Stripper,https://arcraiders.wiki/wiki/Cable_Stripper,https://arcraiders.wi
 Calculator,https://arcraiders.wiki/wiki/Calculator,https://arcraiders.wiki/w/images/2/23/Calculator.png,Rare,3,Topside Material,640,3,0.5,true,1× Wires; 2× Plastic Parts,,,3× Research Station 2,,
 Camera Lens,https://arcraiders.wiki/wiki/Camera_Lens,https://arcraiders.wiki/w/images/a/a6/Camera_Lens.png,Uncommon,2,Recyclable,640,5,0.8,true,8× Plastic Parts,,,,,
 Candle Holder,https://arcraiders.wiki/wiki/Candle_Holder,https://arcraiders.wiki/w/images/5/58/Candle_Holder.png,Uncommon,2,Recyclable,640,3,2.0,true,8× Metal Parts,,,,,
-Candleberries,https://arcraiders.wiki/wiki/Candleberries,https://arcraiders.wiki/w/images/9/9e/Candleberries.png,Rare,3,Nature,460,10,0.5,true,2× Assorted Seeds,,,,,10× Flickering Flames 2026; 15× Flickering Flames 2026; 5× Flickering Flames 2026
+Candleberries,https://arcraiders.wiki/wiki/Candleberries,https://arcraiders.wiki/w/images/9/9e/Candleberries.png,Rare,3,Nature,460,10,0.5,true,2× Assorted Seeds,,,,,
 Canister,https://arcraiders.wiki/wiki/Canister,https://arcraiders.wiki/w/images/5/5f/Canister.png,Uncommon,2,Topside Material,300,15,0.25,true,3× Plastic Parts,,,,,15× Expedition 4
 Cat Bed,https://arcraiders.wiki/wiki/Cat_Bed,https://arcraiders.wiki/w/images/8/82/Cat_Bed.png,Uncommon,2,Trinket,1000,3,0.5,false,,,,1× Scrappy 4,,
 Chemicals,https://arcraiders.wiki/wiki/Chemicals,https://arcraiders.wiki/w/images/9/92/Chemicals.png,Common,1,Basic Material,50,50,0.1,false,,,,50× Explosives Station 1,,100× Expedition 3; 100× Expedition 4
@@ -220,7 +220,7 @@ Doodly Duck,https://arcraiders.wiki/wiki/Doodly_Duck,https://arcraiders.wiki/w/i
 Door Blocker,https://arcraiders.wiki/wiki/Door_Blocker,https://arcraiders.wiki/w/images/6/68/Door_Blocker.png,Common,1,Quick Use,270,3,0.2,true,2× Metal Parts,3× Metal Parts; 3× Rubber Parts,1,,,
 Dried-Out ARC Resin,https://arcraiders.wiki/wiki/Dried-Out_ARC_Resin,https://arcraiders.wiki/w/images/0/0b/Dried-Out_ARC_Resin.png,Uncommon,2,Recyclable,640,3,1.0,true,9× Plastic Parts,,,,,
 Duct Tape,https://arcraiders.wiki/wiki/Duct_Tape,https://arcraiders.wiki/w/images/4/4e/Duct_Tape.png,Uncommon,2,Topside Material,300,15,0.25,true,3× Fabric,,,,,25× Expedition 5
-Durable Cloth,https://arcraiders.wiki/wiki/Durable_Cloth,https://arcraiders.wiki/w/images/2/25/Durable_Cloth.png,Uncommon,2,Refined Material,640,10,0.25,true,6× Fabric,14× Fabric,1,5× Medical Lab 2,1× Doctor's Orders,35× Expedition 1; 35× Expedition 2; 30× Expedition 3; 30× Expedition 4; 30× Expedition 5; 10× Flickering Flames 2026
+Durable Cloth,https://arcraiders.wiki/wiki/Durable_Cloth,https://arcraiders.wiki/w/images/2/25/Durable_Cloth.png,Uncommon,2,Refined Material,640,10,0.25,true,6× Fabric,14× Fabric,1,5× Medical Lab 2,1× Doctor's Orders,35× Expedition 1; 35× Expedition 2; 30× Expedition 3; 30× Expedition 4; 30× Expedition 5
 Electrical Components,https://arcraiders.wiki/wiki/Electrical_Components,https://arcraiders.wiki/w/images/0/06/Electrical_Components.png,Uncommon,2,Refined Material,640,10,0.5,true,3× Plastic Parts; 3× Rubber Parts,8× Plastic Parts; 4× Rubber Parts,1,5× Gear Bench 2; 5× Utility Station 2,1× Fragmented Logs,30× Expedition 1; 20× Expedition 2; 20× Expedition 3; 20× Expedition 4
 Elephant Obelisk,https://arcraiders.wiki/wiki/Elephant_Obelisk,https://arcraiders.wiki/w/images/5/53/Elephant_Obelisk.png,Legendary,5,Trinket,10000,1,0.5,false,,,,,,
 Emperor Beacon,https://arcraiders.wiki/wiki/Emperor_Beacon,https://arcraiders.wiki/w/images/3/37/Emperor_Beacon.png,Epic,4,Quick Use,1000,3,2.0,false,,,,,,
@@ -233,7 +233,7 @@ Equatorial Sundial,https://arcraiders.wiki/wiki/Equatorial_Sundial,https://arcra
 Exodus Modules,https://arcraiders.wiki/wiki/Exodus_Modules,https://arcraiders.wiki/w/images/1/1b/Exodus_Modules.png,Epic,4,Topside Material,2750,3,1.0,true,2× Magnet; 2× Processor,,,,,1× Expedition 1; 1× Expedition 2; 1× Expedition 3; 2× Expedition 4; 5× Trophy Display
 Exodus Technical Handbook,https://arcraiders.wiki/wiki/Exodus_Technical_Handbook,https://arcraiders.wiki/w/images/a/a3/Exodus_Technical_Handbook.png,Rare,3,Research Item,1000,5,0.5,false,,,,3× Research Station 3,,
 Expired Override Code,https://arcraiders.wiki/wiki/Expired_Override_Code,https://arcraiders.wiki/w/images/e/e5/Expired_Override_Code.png,Common,1,Key,100,1,0.5,false,,,,,,
-Expired Pasta,https://arcraiders.wiki/wiki/Expired_Pasta,https://arcraiders.wiki/w/images/9/91/Expired_Pasta.png,Common,1,Trinket,1000,15,0.1,false,,,,,,2× Flickering Flames 2026
+Expired Pasta,https://arcraiders.wiki/wiki/Expired_Pasta,https://arcraiders.wiki/w/images/9/91/Expired_Pasta.png,Common,1,Trinket,1000,15,0.1,false,,,,,,
 Expired Respirator,https://arcraiders.wiki/wiki/Expired_Respirator,https://arcraiders.wiki/w/images/b/ba/Expired_Respirator.png,Rare,3,Recyclable,640,3,2.0,true,4× Fabric; 8× Rubber Parts,,,,,3× Trophy Display
 Expired Security Code,https://arcraiders.wiki/wiki/Expired_Security_Code,https://arcraiders.wiki/w/images/0/0f/Expired_Security_Code.png,,,Key,10,,0.5,false,,,,,,
 Explosive Compound,https://arcraiders.wiki/wiki/Explosive_Compound,https://arcraiders.wiki/w/images/1/11/Explosive_Compound.png,Rare,3,Refined Material,1000,5,0.3,true,2× Crude Explosives,2× Crude Explosives; 2× Oil,1,5× Explosives Station 3,,
@@ -253,13 +253,13 @@ Extended Shotgun Mag III,https://arcraiders.wiki/wiki/Extended_Shotgun_Mag_III,h
 Fabric,https://arcraiders.wiki/wiki/Fabric,https://arcraiders.wiki/w/images/2/2b/Fabric.png,Common,1,Basic Material,50,50,0.1,false,,,,30× Gear Bench 1; 50× Medical Lab 1,,
 Faded Photograph,https://arcraiders.wiki/wiki/Faded_Photograph,https://arcraiders.wiki/w/images/0/0c/Faded_Photograph.png,Common,1,Trinket,640,15,0.3,false,,,,,,
 Familiar Duck,https://arcraiders.wiki/wiki/Familiar_Duck,https://arcraiders.wiki/w/images/4/4f/Familiar_Duck.png,Epic,4,Trinket,7000,15,0.3,false,,,,,,
-Fancy Plate,https://arcraiders.wiki/wiki/Fancy_Plate,https://arcraiders.wiki/w/images/6/67/Fancy_Plate.png,Epic,4,Trinket,7000,3,0.5,false,,,,,,2× Flickering Flames 2026
+Fancy Plate,https://arcraiders.wiki/wiki/Fancy_Plate,https://arcraiders.wiki/w/images/6/67/Fancy_Plate.png,Epic,4,Trinket,7000,3,0.5,false,,,,,,
 Fertilizer,https://arcraiders.wiki/wiki/Fertilizer,https://arcraiders.wiki/w/images/2/25/Fertilizer.png,Uncommon,2,Nature,1000,5,0.4,true,2× Assorted Seeds,,,,,
 Film Reel,https://arcraiders.wiki/wiki/Film_Reel,https://arcraiders.wiki/w/images/4/44/Film_Reel.png,Rare,3,Trinket,2000,3,0.2,false,,,,,,
 Fine Wristwatch,https://arcraiders.wiki/wiki/Fine_Wristwatch,https://arcraiders.wiki/w/images/9/94/Fine_Wristwatch.png,Rare,3,Trinket,3000,3,0.2,false,,,,,,
 Fireball Burner,https://arcraiders.wiki/wiki/Fireball_Burner,https://arcraiders.wiki/w/images/8/8b/Fireball_Burner.png,Uncommon,2,Recyclable,640,3,0.5,true,1× ARC Alloy; 1× Crude Explosives,,,8× Refiner 2,1× Test Case,
 Firecracker,https://arcraiders.wiki/wiki/Firecracker,https://arcraiders.wiki/w/images/8/86/Firecracker.png,Common,1,Quick Use,270,5,0.05,true,3× Plastic Parts,2× Chemicals; 4× Plastic Parts,1,,,
-Firefly Burner,https://arcraiders.wiki/wiki/Firefly_Burner,https://arcraiders.wiki/w/images/0/04/Firefly_Burner.png,Rare,3,Recyclable,1000,3,0.75,true,2× ARC Alloy; 2× Crude Explosives,,,,1× Test Case,5× Expedition 3; 5× Flickering Flames 2026
+Firefly Burner,https://arcraiders.wiki/wiki/Firefly_Burner,https://arcraiders.wiki/w/images/0/04/Firefly_Burner.png,Rare,3,Recyclable,1000,3,0.75,true,2× ARC Alloy; 2× Crude Explosives,,,,1× Test Case,5× Expedition 3
 Fireworks Box,https://arcraiders.wiki/wiki/Fireworks_Box,https://arcraiders.wiki/w/images/0/0f/Fireworks_Box.png,Rare,3,Quick Use,2000,1,0.5,true,1× Explosive Compound,1× Explosive Compound; 3× Pop Trigger,1,,,
 Flame Spray,https://arcraiders.wiki/wiki/Flame_Spray,https://arcraiders.wiki/w/images/7/73/Flame_Spray.png,Uncommon,2,Quick Use,2000,1,1.0,true,1× Canister; 1× Fireball Burner,1× Air Freshener; 1× Fireball Burner,1,,,
 Flashy Duck,https://arcraiders.wiki/wiki/Flashy_Duck,https://arcraiders.wiki/w/images/f/f1/Flashy_Duck.png,Rare,3,Trinket,3000,15,0.3,false,,,,,,
@@ -305,7 +305,7 @@ Impure ARC Coolant,https://arcraiders.wiki/wiki/Impure_ARC_Coolant,https://arcra
 Industrial Battery,https://arcraiders.wiki/wiki/Industrial_Battery,https://arcraiders.wiki/w/images/c/c9/Industrial_Battery.png,Rare,3,Recyclable,1000,3,2.0,true,2× Battery; 7× Chemicals,,,3× Gear Bench 3,3× Taking Stock,
 Industrial Charger,https://arcraiders.wiki/wiki/Industrial_Charger,https://arcraiders.wiki/w/images/6/66/Industrial_Charger.png,Rare,3,Recyclable,1000,3,2.0,true,1× Voltage Converter; 5× Metal Parts,,,,,3× Expedition 3; 3× Expedition 4
 Industrial Magnet,https://arcraiders.wiki/wiki/Industrial_Magnet,https://arcraiders.wiki/w/images/3/38/Industrial_Magnet.png,Rare,3,Recyclable,1000,3,2.0,true,2× Magnet; 4× Metal Parts,,,,,
-Insulation Roll,https://arcraiders.wiki/wiki/Insulation_Roll,https://arcraiders.wiki/w/images/d/de/Insulation_Roll.png,Epic,4,Recyclable,3000,3,0.5,true,2× Durable Cloth,,,,,2× Flickering Flames 2026
+Insulation Roll,https://arcraiders.wiki/wiki/Insulation_Roll,https://arcraiders.wiki/w/images/d/de/Insulation_Roll.png,Epic,4,Recyclable,3000,3,0.5,true,2× Durable Cloth,,,,,
 Integrated Shield Recharger,https://arcraiders.wiki/wiki/Integrated_Shield_Recharger,https://arcraiders.wiki/w/images/a/a7/Integrated_Shield_Recharger.png,Common,1,Quick Use,0,,0.0,false,,,,,,
 Ion Sputter,https://arcraiders.wiki/wiki/Ion_Sputter,https://arcraiders.wiki/w/images/e/e7/Ion_Sputter.png,Epic,4,Recyclable,6000,3,1.5,true,1× Exodus Modules; 4× Voltage Converter,,,,1× With a View,3× Expedition 2
 Jolt Mine,https://arcraiders.wiki/wiki/Jolt_Mine,https://arcraiders.wiki/w/images/5/5a/Jolt_Mine.png,Rare,3,Quick Use,850,3,0.2,true,1× Battery; 2× Plastic Parts,1× Electrical Components; 1× Battery,1,,,
@@ -373,7 +373,7 @@ Plastic Parts,https://arcraiders.wiki/wiki/Plastic_Parts,https://arcraiders.wiki
 Playing Cards,https://arcraiders.wiki/wiki/Playing_Cards,https://arcraiders.wiki/w/images/e/e2/Playing_Cards.png,Rare,3,Trinket,5000,3,0.2,false,,,,,,
 Pneumatic Actuator,https://arcraiders.wiki/wiki/Pneumatic_Actuator,https://arcraiders.wiki/w/images/a/a8/Pneumatic_Actuator.png,Epic,4,Topside Material,5000,3,0.5,false,,,,,,
 Polluted Air Filter,https://arcraiders.wiki/wiki/Polluted_Air_Filter,https://arcraiders.wiki/w/images/6/6e/Polluted_Air_Filter.png,Rare,3,Recyclable,1000,3,0.8,true,2× Oil; 6× Fabric,,,,,
-Pop Trigger,https://arcraiders.wiki/wiki/Pop_Trigger,https://arcraiders.wiki/w/images/c/c6/Pop_Trigger.png,Uncommon,2,Recyclable,640,3,0.5,true,1× ARC Alloy; 1× Crude Explosives,,,5× Explosives Station 2,1× To The Skies,5× Flickering Flames 2026; 15× Trophy Display
+Pop Trigger,https://arcraiders.wiki/wiki/Pop_Trigger,https://arcraiders.wiki/w/images/c/c6/Pop_Trigger.png,Uncommon,2,Recyclable,640,3,0.5,true,1× ARC Alloy; 1× Crude Explosives,,,5× Explosives Station 2,1× To The Skies,15× Trophy Display
 Portable TV,https://arcraiders.wiki/wiki/Portable_TV,https://arcraiders.wiki/w/images/5/5f/Portable_TV.png,Rare,3,Recyclable,2000,1,3.0,true,2× Battery; 6× Wires,,,,1× Movie Night,1× Expedition 4
 Poster Of Natural Wonders,https://arcraiders.wiki/wiki/Poster_Of_Natural_Wonders,https://arcraiders.wiki/w/images/2/2b/Poster_Of_Natural_Wonders.png,Uncommon,2,Trinket,2000,3,0.3,false,,,,,,
 Potted Plant,https://arcraiders.wiki/wiki/Potted_Plant,https://arcraiders.wiki/w/images/a/a1/Potted_Plant.png,Uncommon,2,Trinket,1000,2,0.4,false,,,,,,
@@ -459,7 +459,7 @@ Signal Amplifier,https://arcraiders.wiki/wiki/Signal_Amplifier,https://arcraider
 Silencer I,https://arcraiders.wiki/wiki/Silencer_I,https://arcraiders.wiki/w/images/f/f7/Silencer_I.png,Uncommon,2,Mods,2000,1,0.25,true,1× Mechanical Components; 1× Wires,2× Mechanical Components; 4× Wires,1,,,
 Silencer II,https://arcraiders.wiki/wiki/Silencer_II,https://arcraiders.wiki/w/images/c/c0/Silencer_II.png,Rare,3,Mods,5000,1,0.5,true,1× Mod Components; 2× Wires,2× Mod Components; 8× Wires,1,,,
 Silencer III,https://arcraiders.wiki/wiki/Silencer_III,https://arcraiders.wiki/w/images/3/3e/Silencer_III.png,Epic,4,Mods,7000,1,0.75,true,1× Mod Components; 3× Wires,,,,,
-Silver Teaspoon Set,https://arcraiders.wiki/wiki/Silver_Teaspoon_Set,https://arcraiders.wiki/w/images/9/90/Silver_Teaspoon_Set.png,Rare,3,Trinket,3000,3,0.3,false,,,,,,2× Flickering Flames 2026
+Silver Teaspoon Set,https://arcraiders.wiki/wiki/Silver_Teaspoon_Set,https://arcraiders.wiki/w/images/9/90/Silver_Teaspoon_Set.png,Rare,3,Trinket,3000,3,0.3,false,,,,,,
 Simple Gun Parts,https://arcraiders.wiki/wiki/Simple_Gun_Parts,https://arcraiders.wiki/w/images/d/da/Simple_Gun_Parts.png,Uncommon,2,Topside Material,330,10,0.3,true,2× Metal Parts,,,,,
 """Sirena Dorata"" Ship Model",https://arcraiders.wiki/wiki/%22Sirena_Dorata%22_Ship_Model,https://arcraiders.wiki/w/images/1/1e/Sirena_Dorata_Ship_Model.png,Epic,4,Trinket,7000,3,0.5,false,,,,,,2× Expedition 4
 Skulker Targeter,https://arcraiders.wiki/wiki/Skulker_Targeter,https://arcraiders.wiki/w/images/7/7f/Skulker_Targeter.png,Uncommon,2,Recyclable,1000,3,1.0,true,1× ARC Alloy; 1× Simple Gun Parts,,,5× Research Station 2,,
@@ -507,7 +507,7 @@ Tattered ARC Lining,https://arcraiders.wiki/wiki/Tattered_ARC_Lining,https://arc
 Tattered Clothes,https://arcraiders.wiki/wiki/Tattered_Clothes,https://arcraiders.wiki/w/images/c/c4/Tattered_Clothes.png,Uncommon,2,Recyclable,640,3,0.8,true,11× Fabric,,,,,
 Telemetry Transceiver,https://arcraiders.wiki/wiki/Telemetry_Transceiver,https://arcraiders.wiki/w/images/a/a8/Telemetry_Transceiver.png,Rare,3,Recyclable,3000,3,1.5,true,1× Advanced Electrical Components; 1× Processor,,,,,
 Tellurion,https://arcraiders.wiki/wiki/Tellurion,https://arcraiders.wiki/w/images/2/21/Tellurion.png,Epic,4,Trinket,7000,1,0.5,false,,,,,,
-Tether Launcher,https://arcraiders.wiki/wiki/Tether_Launcher,https://arcraiders.wiki/w/images/3/31/Tether_Launcher.png,Rare,3,Quick Use,,1,5.0,true,1× Mechanical Components; 1× Rope,2× Steel Cable; 1× Advanced Electrical Components; 1× Calculator,1,,,
+Tether Launcher,https://arcraiders.wiki/wiki/Tether_Launcher,https://arcraiders.wiki/w/images/3/31/Tether_Launcher.png,Rare,3,Quick Use,3000,1,5.0,true,1× Mechanical Components; 1× Steel Cable,2× Steel Cable; 1× Advanced Electrical Components; 1× Calculator,1,,,
 Thermal Shaker,https://arcraiders.wiki/wiki/Thermal_Shaker,https://arcraiders.wiki/w/images/8/80/Thermal_Shaker.png,Epic,4,Recyclable,3000,3,0.5,true,2× Calculator; 2× Electrical Components,,,3× Research Station 4,,
 Thermostat,https://arcraiders.wiki/wiki/Thermostat,https://arcraiders.wiki/w/images/9/9a/Thermostat.png,Rare,3,Recyclable,1000,3,2.0,true,1× Sensors; 7× Rubber Parts,,,,,
 Tick Pod,https://arcraiders.wiki/wiki/Tick_Pod,https://arcraiders.wiki/w/images/9/95/Tick_Pod.png,Uncommon,2,Recyclable,640,3,0.5,true,2× ARC Alloy; 2× Chemicals,,,8× Medical Lab 2,,15× Trophy Display
@@ -522,7 +522,7 @@ Turbine Compressor,https://arcraiders.wiki/wiki/Turbine_Compressor,https://arcra
 Turbo Pump,https://arcraiders.wiki/wiki/Turbo_Pump,https://arcraiders.wiki/w/images/f/f1/Turbo_Pump.png,Rare,3,Recyclable,2000,3,3.0,true,1× Mechanical Components; 3× Oil,,,,,
 """Twilight Compass"" Ship Model",https://arcraiders.wiki/wiki/%22Twilight_Compass%22_Ship_Model,https://arcraiders.wiki/w/images/1/18/Twilight_Compass_Ship_Model.png,Uncommon,2,Trinket,1000,5,0.5,false,,,,,,
 Unusable Weapon,https://arcraiders.wiki/wiki/Unusable_Weapon,https://arcraiders.wiki/w/images/3/37/Unusable_Weapon.png,Rare,3,Recyclable,2000,3,3.0,true,4× Metal Parts; 5× Simple Gun Parts,,,,,
-Vaporizer Regulator,https://arcraiders.wiki/wiki/Vaporizer_Regulator,https://arcraiders.wiki/w/images/b/b8/Vaporizer_Regulator.png,Epic,4,Recyclable,6000,3,0.5,true,1× Advanced Electrical Components; 2× ARC Circuitry,,,,,3× Expedition 4; 2× Flickering Flames 2026
+Vaporizer Regulator,https://arcraiders.wiki/wiki/Vaporizer_Regulator,https://arcraiders.wiki/w/images/b/b8/Vaporizer_Regulator.png,Epic,4,Recyclable,6000,3,0.5,true,1× Advanced Electrical Components; 2× ARC Circuitry,,,,,3× Expedition 4
 Vase,https://arcraiders.wiki/wiki/Vase,https://arcraiders.wiki/w/images/6/6e/Vase.png,Rare,3,Trinket,3000,3,0.3,false,,,,,,
 """Velocity"" Ship Model",https://arcraiders.wiki/wiki/%22Velocity%22_Ship_Model,https://arcraiders.wiki/w/images/c/c4/Velocity_Ship_Model.png,Rare,3,Trinket,3000,3,0.5,false,,,,,,
 Vertical Grip I,https://arcraiders.wiki/wiki/Vertical_Grip_I,https://arcraiders.wiki/w/images/4/4d/Vertical_Grip_I.png,Common,1,Mods,640,1,0.25,true,6× Plastic Parts,6× Plastic Parts; 1× Duct Tape,1,,,
